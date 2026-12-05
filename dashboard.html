@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-theme="cyan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://unpkg.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-src 'self' data: blob: https://accounts.google.com; connect-src 'self' https: wss:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  
+  <title>S-H — Smart Home Sovereign Workspace</title>
+  
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.15"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Plus Jakarta Sans', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: { surface: { 950: '#030712', 900: '#0b0f19', 850: '#111827', 800: '#1e293b', 750: '#283548' } },
+          animation: { 'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite' }
+        }
+      }
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@1.58.0/dist/umd/lucide.min.js" integrity="sha384-ZemqnyvuKtPJISxDW78AAL1B4QhqxJ0SeEj42qO/4SLmpu+yFCcErD98G2F5vov3" crossorigin="anonymous"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- MODULAR PERSONAS ECOSYSTEM (13 Domain Modules, All < 2,000 Lines) -->
+  <script src="./modules/personas/general.js"></script>
+  <script src="./modules/personas/software-eng.js"></script>
+  <script src="./modules/personas/frontend-ui.js"></script>
+  <script src="./modules/personas/backend-cloud.js"></script>
+  <script src="./modules/personas/devops-security.js"></script>
+  <script src="./modules/personas/ai-data.js"></script>
+  <script src="./modules/personas/hardware-robotics.js"></script>
+  <script src="./modules/personas/mobile-game-database.js"></script>
+  <script src="./modules/personas/deeptech-space.js"></script>
+  <script src="./modules/personas/business-finance-legal.js"></script>
+  <script src="./modules/personas/creative-arts.js"></script>
+  <script src="./modules/personas/lifestyle-wellness.js"></script>
+  <script src="./modules/personas/education-support.js"></script>
+  <script src="./personas.js"></script>
+
+  <style>
+    :root { --primary: #00f2fe; --primary-glow: rgba(0, 242, 254, 0.35); --secondary: #4facfe; --accent-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #00c6ff 100%); }
+    [data-theme="emerald"] { --primary: #10b981; --primary-glow: rgba(16, 185, 129, 0.35); --secondary: #059669; --accent-gradient: linear-gradient(135deg, #10b981 0%, #34d399 50%, #059669 100%); }
+    [data-theme="amber"] { --primary: #f59e0b; --primary-glow: rgba(245, 158, 11, 0.35); --secondary: #d97706; --accent-gradient: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%); }
+    [data-theme="rose"] { --primary: #f43f5e; --primary-glow: rgba(244, 63, 94, 0.35); --secondary: #e11d48; --accent-gradient: linear-gradient(135deg, #f43f5e 0%, #fb7185 50%, #e11d48 100%); }
+    
+    body { background-color: #030712; color: #f8fafc; overflow: hidden; }
+    
+    .glass-panel { background: rgba(11, 15, 25, 0.75); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.6), 0 0 35px -10px var(--primary-glow); }
+    .glass-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 0.75rem; }
+    
+    .godx-input { background-color: rgba(15, 23, 42, 0.6) !important; color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.12) !important; border-radius: 0.75rem !important; font-size: 0.875rem !important; outline: none !important; transition: all 0.2s ease !important; }
+    .godx-input:focus { background-color: rgba(30, 41, 59, 0.8) !important; border-color: var(--primary) !important; box-shadow: 0 0 0 2px var(--primary-glow) !important; }
+    
+    .btn-gradient { background-size: 200% auto; background-image: var(--accent-gradient); transition: 0.3s ease; }
+    .btn-gradient:hover { background-position: right center; box-shadow: 0 0 25px var(--primary-glow); }
+    
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+    
+    .nav-tab-active { background: linear-gradient(90deg, rgba(0,242,254,0.12) 0%, transparent 100%); border-left: 3px solid var(--primary); color: #ffffff; text-shadow: 0 0 10px var(--primary-glow); }
+    .bg-dot-pattern { background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px); background-size: 20px 20px; }
+    .bg-grid-pattern { background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px); background-size: 24px 24px; }
+    .bg-blueprint-pattern { background-image: linear-gradient(to right, rgba(0, 242, 254, 0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 242, 254, 0.15) 1px, transparent 1px); background-size: 32px 32px; }
+    .bg-clean { background-image: none !important; }
+
+    /* Whiteboard vs Blackboard Canvas Surface Themes */
+    #whiteboardContainer.wb-theme-whiteboard {
+      background-color: #ffffff !important;
+      border-color: rgba(203, 213, 225, 0.8) !important;
+    }
+    #whiteboardContainer.wb-theme-whiteboard.bg-dot-pattern {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.15) 1.5px, transparent 1.5px) !important;
+      background-size: 20px 20px !important;
+    }
+    #whiteboardContainer.wb-theme-whiteboard.bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(15, 23, 42, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.08) 1px, transparent 1px) !important;
+      background-size: 24px 24px !important;
+    }
+    #whiteboardContainer.wb-theme-whiteboard.bg-blueprint-pattern {
+      background-image: linear-gradient(to right, rgba(2, 132, 199, 0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(2, 132, 199, 0.15) 1px, transparent 1px) !important;
+      background-size: 32px 32px !important;
+    }
+    #whiteboardContainer.wb-theme-whiteboard.bg-clean {
+      background-image: none !important;
+    }
+
+    #whiteboardContainer.wb-theme-blackboard {
+      background-color: #0b0f19 !important;
+      border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+    #whiteboardContainer.wb-theme-blackboard.bg-dot-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px) !important;
+      background-size: 20px 20px !important;
+    }
+    #whiteboardContainer.wb-theme-blackboard.bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px) !important;
+      background-size: 24px 24px !important;
+    }
+    #whiteboardContainer.wb-theme-blackboard.bg-blueprint-pattern {
+      background-image: linear-gradient(to right, rgba(0, 242, 254, 0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 242, 254, 0.15) 1px, transparent 1px) !important;
+      background-size: 32px 32px !important;
+    }
+    #whiteboardContainer.wb-theme-blackboard.bg-clean {
+      background-image: none !important;
+    }
+    .sidebar-resizer:hover, .sidebar-resizer.resizing { background: var(--primary); }
+    .custom-scrollbar::-webkit-scrollbar { height: 6px; }
+
+    /* Claude Thinking UI */
+    .thought-card { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(0, 242, 254, 0.2); border-radius: 0.875rem; margin: 0.75rem 0; overflow: hidden; transition: all 0.3s; }
+    .thought-card[open] { border-color: rgba(0, 242, 254, 0.45); box-shadow: 0 10px 25px -5px rgba(0, 242, 254, 0.1); }
+    .thought-summary { display: flex; align-items: center; justify-content: space-between; padding: 0.625rem 1rem; cursor: pointer; background: rgba(30, 41, 59, 0.4); font-family: 'JetBrains Mono', monospace; font-size: 0.725rem; color: #38bdf8; }
+    .thought-summary::-webkit-details-marker { display: none; }
+    .thought-content { padding: 0.875rem 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.725rem; color: #94a3b8; background: rgba(3, 7, 18, 0.4); border-top: 1px solid rgba(255, 255, 255, 0.05); }
+    @keyframes thinkingShimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    .thinking-skeleton { background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(0,242,254,0.12) 50%, rgba(255,255,255,0.03) 75%); background-size: 200% 100%; animation: thinkingShimmer 2.5s infinite; }
+
+    /* Antigravity Work Done Collapsible UI */
+    .work-done-card { background: rgba(10, 15, 26, 0.75); border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 0.875rem; margin: 0.75rem 0; overflow: hidden; transition: all 0.25s ease; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); }
+    .work-done-card[open] { border-color: rgba(52, 211, 153, 0.45); box-shadow: 0 8px 30px rgba(16, 185, 129, 0.12); }
+    .work-done-summary { display: flex; align-items: center; justify-content: space-between; padding: 0.625rem 1rem; cursor: pointer; background: rgba(16, 185, 129, 0.08); font-family: 'Inter', sans-serif; font-size: 0.75rem; color: #6ee7b7; user-select: none; transition: background 0.2s; }
+    .work-done-summary:hover { background: rgba(16, 185, 129, 0.14); }
+    .work-done-summary::-webkit-details-marker { display: none; }
+    .work-done-content { padding: 0.75rem 1rem; border-top: 1px solid rgba(255, 255, 255, 0.06); background: rgba(5, 8, 15, 0.65); display: flex; flex-direction: column; gap: 0.5rem; }
+
+    /* ========================================================
+       COLLAPSED SIDEBAR (68px) PRECISION ORIENTATION & ALIGNMENT
+       ======================================================== */
+    #mainSidebar.sidebar-collapsed {
+      width: 68px !important;
+    }
+    /* 1. Header: Stack GX logo and toggle button cleanly, preventing overlap */
+    #mainSidebar.sidebar-collapsed #sidebarHeader {
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.625rem !important;
+      padding: 0.875rem 0.5rem !important;
+    }
+    #mainSidebar.sidebar-collapsed #sidebarBrand {
+      margin: 0 auto !important;
+      justify-content: center !important;
+      width: auto !important;
+      cursor: pointer;
+    }
+    #mainSidebar.sidebar-collapsed #sidebarBrand .sidebar-label {
+      display: none !important;
+    }
+    #mainSidebar.sidebar-collapsed #sidebarControls {
+      width: 100% !important;
+      display: flex !important;
+      justify-content: center !important;
+    }
+    #mainSidebar.sidebar-collapsed #sidebarToggleBtn {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 38px !important;
+      height: 30px !important;
+      border-radius: 0.625rem !important;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #38bdf8 !important;
+      margin: 0 auto !important;
+      transition: all 0.2s ease;
+    }
+    #mainSidebar.sidebar-collapsed #sidebarToggleBtn:hover {
+      background: rgba(0, 242, 254, 0.15) !important;
+      border-color: rgba(0, 242, 254, 0.4) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 12px rgba(0, 242, 254, 0.25);
+    }
+
+    /* 2. Navigation Items: Center all icons in exact vertical axis */
+    #mainSidebar.sidebar-collapsed nav {
+      padding-left: 0.5rem !important;
+      padding-right: 0.5rem !important;
+    }
+    #mainSidebar.sidebar-collapsed .tab-btn {
+      width: 44px !important;
+      height: 44px !important;
+      margin: 0 auto !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0 !important;
+      border-radius: 0.75rem !important;
+      border-left: 1px solid transparent !important;
+    }
+    #mainSidebar.sidebar-collapsed .tab-btn i,
+    #mainSidebar.sidebar-collapsed .tab-btn svg {
+      margin: 0 !important;
+      width: 1.125rem !important;
+      height: 1.125rem !important;
+      flex-shrink: 0 !important;
+    }
+    #mainSidebar.sidebar-collapsed .tab-btn .sidebar-label {
+      display: none !important;
+    }
+
+    /* Active Tab in Collapsed State: Centered glowing badge */
+    #mainSidebar.sidebar-collapsed .tab-btn.nav-tab-active {
+      background: rgba(0, 242, 254, 0.14) !important;
+      border: 1px solid var(--primary) !important;
+      box-shadow: 0 0 16px var(--primary-glow), inset 0 0 10px rgba(0, 242, 254, 0.1) !important;
+    }
+    #mainSidebar.sidebar-collapsed .tab-btn:hover:not(.nav-tab-active) {
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #ffffff !important;
+    }
+
+    /* 3. Footer: Center logout button, hide ping text */
+    #mainSidebar.sidebar-collapsed #sidebarFooter {
+      padding: 0.75rem 0.5rem !important;
+    }
+    #mainSidebar.sidebar-collapsed #sidebarFooterContainer {
+      justify-content: center !important;
+    }
+    #mainSidebar.sidebar-collapsed #sidebarFooterStatus {
+      display: none !important;
+    }
+    #mainSidebar.sidebar-collapsed #sidebarLogoutBtn {
+      margin: 0 auto !important;
+      width: 42px !important;
+      height: 42px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border-radius: 0.75rem !important;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    #mainSidebar.sidebar-collapsed #sidebarLogoutBtn:hover {
+      background: rgba(244, 63, 94, 0.15) !important;
+      border-color: rgba(244, 63, 94, 0.4) !important;
+      color: #f43f5e !important;
+    }
+  </style>
+</head>
+<body class="flex h-screen font-sans selection:bg-cyan-500 selection:text-black relative bg-surface-950 select-none">
+
+  <!-- Interactive Ambient Backdrop -->
+  <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+  <div class="fixed top-[-20%] left-[10%] w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none animate-pulse-slow z-0"></div>
+  <div class="fixed bottom-[-10%] right-[5%] w-[700px] h-[700px] bg-indigo-600/10 rounded-full blur-[180px] pointer-events-none animate-pulse-slow z-0" style="animation-delay: 2s;"></div>
+
+  <!-- ROOT APP CONTAINER (Blur-isolated on security lock) -->
+  <div id="app-root" class="flex h-full w-full transition-all duration-300">
+
+  <!-- Mobile Sidebar Overlay Backdrop -->
+  <div id="sidebarBackdrop" onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+
+  <!-- ADJUSTABLE & MINIMIZABLE SIDEBAR (Mobile Off-Canvas & Desktop Resizable) -->
+  <aside id="mainSidebar" class="fixed inset-y-0 left-0 z-50 transform -translate-x-full md:relative md:translate-x-0 border-r border-white/5 bg-surface-950/95 backdrop-blur-2xl flex flex-col h-full shrink-0 transition-[width,transform] duration-200 shadow-2xl md:shadow-none" style="width: 250px;">
+    
+    <!-- Sidebar Header -->
+    <div id="sidebarHeader" class="p-4 border-b border-white/5 flex items-center justify-between transition-all duration-200">
+      <div id="sidebarBrand" class="flex items-center gap-3 overflow-hidden cursor-pointer" onclick="if(window.isSidebarMinimized) toggleSidebarMinimize()" title="S-H — Smart Home">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 via-teal-300 to-indigo-500 flex items-center justify-center font-display font-extrabold text-black text-sm shadow-[0_0_15px_rgba(0,242,254,0.3)] shrink-0">SH</div>
+        <div class="sidebar-label whitespace-nowrap">
+          <h1 class="font-heading font-bold text-base text-white tracking-tight leading-none">S-H</h1>
+          <p class="text-[10px] text-cyan-400 font-mono mt-1 tracking-wider uppercase">Smart Home OS</p>
+        </div>
+      </div>
+      <div id="sidebarControls" class="flex items-center gap-1">
+        <button onclick="closeMobileSidebar()" class="md:hidden p-1.5 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white transition-colors cursor-pointer" title="Close Menu" aria-label="Close Navigation Drawer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <button id="sidebarToggleBtn" onclick="toggleSidebarMinimize()" class="hidden md:inline-flex p-1.5 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white transition-colors cursor-pointer" title="Toggle Sidebar" aria-label="Toggle Sidebar Navigation">
+          <i data-lucide="chevrons-left" id="sidebarToggleIcon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Items ("The Slider") -->
+    <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-1 custom-scrollbar">
+      <button onclick="switchTab('tab-overview')" id="btn-tab-overview" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold border-transparent transition-all nav-tab-active cursor-pointer" title="Mission Control" aria-label="Mission Control">
+        <i data-lucide="layout-dashboard" class="w-4 h-4 text-cyan-400 shrink-0"></i><span class="sidebar-label">Overview</span>
+      </button>
+      <button onclick="switchTab('tab-cloud-computer')" id="btn-tab-cloud-computer" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white hover:bg-white/5 border-transparent transition-all cursor-pointer" title="Cloud Computer" aria-label="Cloud Computer">
+        <i data-lucide="cpu" class="w-4 h-4 text-cyan-400 shrink-0"></i><span class="sidebar-label">Cloud Computer</span>
+      </button>
+      <button onclick="switchTab('tab-ai-studio')" id="btn-tab-ai-studio" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white hover:bg-white/5 border-transparent transition-all cursor-pointer" title="AI-Studio" aria-label="AI-Studio">
+        <i data-lucide="bot" class="w-4 h-4 text-cyan-400 shrink-0"></i><span class="sidebar-label">AI-Studio</span>
+      </button>
+      <button onclick="switchTab('tab-artifacts')" id="btn-tab-artifacts" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white hover:bg-white/5 border-transparent transition-all cursor-pointer" title="Artifacts IDE" aria-label="Artifacts IDE">
+        <i data-lucide="folder-code" class="w-4 h-4 shrink-0 text-emerald-400"></i><span class="sidebar-label">Artifacts IDE</span>
+      </button>
+
+      <button onclick="switchTab('tab-terminal')" id="btn-tab-terminal" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white hover:bg-white/5 border-transparent transition-all cursor-pointer" title="Terminal MicroVM" aria-label="Terminal MicroVM">
+        <i data-lucide="terminal" class="w-4 h-4 shrink-0 text-emerald-400"></i><span class="sidebar-label">Terminal MicroVM</span>
+      </button>
+      <button onclick="switchTab('tab-scratchpad')" id="btn-tab-scratchpad" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white hover:bg-white/5 border-transparent transition-all cursor-pointer" title="Notes Markdown" aria-label="Notes Markdown">
+        <i data-lucide="book-open" class="w-4 h-4 shrink-0 text-sky-400"></i><span class="sidebar-label">Notes Markdown</span>
+      </button>
+      <button onclick="switchTab('tab-calendar')" id="btn-tab-calendar" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white hover:bg-white/5 border-transparent transition-all cursor-pointer" title="Calendar & Agenda" aria-label="Calendar & Agenda">
+        <i data-lucide="calendar" class="w-4 h-4 shrink-0 text-cyan-400"></i><span class="sidebar-label">Calendar</span>
+      </button>
+      <button onclick="switchTab('tab-devices')" id="btn-tab-devices" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white hover:bg-white/5 border-transparent transition-all cursor-pointer" title="Smart Devices & Alexa" aria-label="Smart Devices & Alexa">
+        <i data-lucide="home" class="w-4 h-4 shrink-0 text-cyan-400"></i><span class="sidebar-label">Smart Devices</span>
+        <span id="alexaOnlineBadge" class="ml-auto hidden px-1.5 py-0.5 rounded-full text-[9px] bg-cyan-500/20 text-cyan-300 font-mono">0</span>
+      </button>
+      <button onclick="switchTab('tab-controls')" id="btn-tab-controls" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white hover:bg-white/5 border-transparent transition-all cursor-pointer" title="Settings & Theme" aria-label="Settings & Theme">
+        <i data-lucide="settings" class="w-4 h-4 shrink-0"></i><span class="sidebar-label">Settings</span>
+      </button>
+      <button onclick="switchTab('tab-adblock')" id="btn-tab-adblock" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white hover:bg-white/5 border-transparent transition-all cursor-pointer" title="ESP32 DNS Ad-Blocker" aria-label="ESP32 DNS Ad-Blocker">
+        <i data-lucide="shield-alert" class="w-4 h-4 shrink-0 text-cyan-400"></i><span class="sidebar-label">ESP32 AdBlocker</span>
+      </button>
+      <button onclick="switchTab('tab-smartlock')" id="btn-tab-smartlock" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white hover:bg-white/5 border-transparent transition-all cursor-pointer" title="Smart Door Lock & Logs" aria-label="Smart Door Lock & Logs">
+        <i data-lucide="shield-check" class="w-4 h-4 shrink-0 text-emerald-400"></i><span class="sidebar-label">Smart Door Lock</span>
+      </button>
+    </nav>
+    
+    <!-- Sidebar Footer -->
+    <div id="sidebarFooter" class="p-3.5 border-t border-white/5 bg-surface-900/40 transition-all duration-200">
+      <div id="sidebarFooterContainer" class="flex items-center justify-between">
+        <div id="sidebarFooterStatus" class="flex items-center gap-2 overflow-hidden">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+          <span class="font-mono text-[10px] text-zinc-400 sidebar-label whitespace-nowrap">Edge Secured</span>
+        </div>
+        <button id="sidebarLogoutBtn" onclick="handleLogout()" class="text-zinc-500 hover:text-rose-400 transition-colors p-2 rounded-xl hover:bg-white/5 cursor-pointer" title="Lock System" aria-label="Lock System and Sign Out">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- DRAGGABLE ADJUSTER (Desktop Only) -->
+  <div id="sidebarResizer" class="hidden md:block sidebar-resizer h-full z-40 bg-white/5" title="Drag to resize sidebar"></div>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <div class="flex-1 flex flex-col h-full relative z-10 min-w-0 overflow-hidden">
+    
+    <!-- Mobile Navigation Menu Toggle Button (Floating on Mobile, Hidden on Desktop) -->
+    <button id="mobileMenuToggleBtn" onclick="toggleMobileSidebar()" class="md:hidden fixed top-3 left-3 z-50 p-2 rounded-xl bg-surface-900/90 backdrop-blur-md hover:bg-surface-850 border border-white/10 text-cyan-400 hover:text-white cursor-pointer transition-colors shadow-lg" aria-label="Open Navigation Menu">
+      <i data-lucide="menu" class="w-4 h-4"></i>
+    </button>
+
+    <!-- Background State Indicators (Header Permanently Removed) -->
+    <div class="hidden" aria-hidden="true">
+      <span id="cloudSyncIndicator" onclick="window.LuminaCloudSync?.flushSync?.()">
+        <span id="cloudSyncDot"></span>
+        <span id="cloudSyncText">Cloud Synced</span>
+      </span>
+      <span id="systemClock"><i data-lucide="clock"></i><span>00:00:00</span></span>
+      <button id="sessionLockBtn" onclick="lockSession()"><i data-lucide="lock"></i></button>
+    </div>
+
+    <!-- CONTENT WRAPPER -->
+    <main class="flex-1 overflow-hidden p-2.5 sm:p-4 lg:p-5 w-full max-w-[2100px] mx-auto flex flex-col min-h-0 select-text">
+      
+      <!-- ===================================================================== -->
+      <!-- TAB 0: EXECUTIVE MISSION CONTROL OVERVIEW                             -->
+      <!-- ===================================================================== -->
+      <section id="tab-overview" class="tab-pane h-full flex flex-col gap-4 min-h-0 overflow-y-auto custom-scrollbar pr-1 pb-6"></section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 0.5: AUTONOMOUS CLOUD COMPUTER WORKSTATION                        -->
+      <!-- ===================================================================== -->
+      <section id="tab-cloud-computer" class="tab-pane hidden h-full flex flex-col gap-3 sm:gap-4 min-h-0 overflow-y-auto overflow-x-hidden custom-scrollbar pr-1 pb-6"></section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 1: ai-llm STUDIO (Chat, Artifacts & Files)                        -->
+      <!-- ===================================================================== -->
+      <section id="tab-ai-studio" class="tab-pane hidden h-full flex flex-col gap-3 min-h-0">
+        
+        <!-- AI Studio Top Sub-Navigation Bar (Hidden: Relocated to Navigation Slider) -->
+        <div id="aiSubTabsBar" class="hidden">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <button id="btnAiSubTabChat" onclick="switchAiSubTab('chat')" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs font-semibold flex items-center gap-2 cursor-pointer transition-all shadow-sm">
+              <i data-lucide="message-square" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span>Chat</span>
+            </button>
+            <button id="btnAiSubTabArtifacts" onclick="switchAiSubTab('artifacts')" class="px-3.5 py-1.5 rounded-xl hover:bg-white/5 text-zinc-400 hover:text-white border border-transparent text-xs font-semibold flex items-center gap-2 cursor-pointer transition-all">
+              <i data-lucide="folder-code" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>Artifacts &amp; Files</span>
+              <span id="aiSubTabArtifactCount" class="px-1.5 py-0.2 rounded text-[9px] bg-emerald-500/20 text-emerald-300 font-mono">0</span>
+            </button>
+          </div>
+          
+          <div class="flex items-center gap-3">
+            <span class="text-[11px] text-zinc-400 font-mono hidden md:inline-flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+              S-H Sovereign AI v14.0 [Smart Home]
+            </span>
+          </div>
+        </div>
+
+        <!-- Sub-View Container -->
+        <div class="flex-1 flex min-h-0 relative w-full overflow-hidden">
+          
+          <!-- SUB-VIEW 1: CHAT VIEW (with optional Left Sessions Drawer) -->
+          <div id="aiChatView" class="w-full h-full flex flex-col lg:flex-row gap-4 min-h-0">
+            <!-- Left Slide-out Sessions Drawer -->
+            <div id="aiSessionsDrawer" class="hidden w-72 max-w-[85vw] glass-panel rounded-2xl flex flex-col overflow-hidden absolute md:relative z-30 inset-y-0 left-0 border border-white/10 shadow-2xl h-full transition-all duration-300 shrink-0 bg-surface-950/95 md:bg-transparent backdrop-blur-2xl md:backdrop-blur-none">
+              <div class="p-3.5 border-b border-white/10 bg-surface-900/90 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                  <i data-lucide="history" class="w-4 h-4 text-cyan-400"></i>
+                  <span class="font-heading font-bold text-xs text-white">Chat Sessions</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button onclick="createNewChatSession()" class="px-2 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 text-[11px] font-bold border border-cyan-500/30 flex items-center gap-1 cursor-pointer transition-colors" title="Start New Conversation">
+                    <i data-lucide="plus" class="w-3 h-3"></i> New
+                  </button>
+                  <button onclick="toggleSessionsDrawer(false)" class="p-1 rounded text-zinc-400 hover:text-white cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+                </div>
+              </div>
+              <div class="p-2 border-b border-white/5 bg-surface-950/60">
+                <div class="relative">
+                  <input type="text" id="sessionsSearchInput" oninput="filterSessionsList(this.value)" placeholder="Search conversations..." class="godx-input w-full px-2.5 py-1.5 pl-7 text-[11px] font-sans" />
+                  <i data-lucide="search" class="w-3 h-3 text-zinc-500 absolute left-2.5 top-2.5"></i>
+                </div>
+              </div>
+              <div id="aiSessionsList" class="flex-1 overflow-y-auto p-2 space-y-1.5 custom-scrollbar"></div>
+            </div>
+
+            <!-- Center Chat Box (Maximized Real Estate) -->
+            <div id="aiChatColumn" class="flex-1 glass-panel rounded-2xl flex flex-col overflow-hidden relative border border-white/5 shadow-2xl h-full transition-all duration-300">
+              <!-- ai-llm Header -->
+              <div class="px-3 sm:px-5 py-2.5 sm:py-3 border-b border-white/5 bg-surface-900/60 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 z-10 shrink-0 backdrop-blur-xl">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                  <canvas id="headerThinkingOrb" width="36" height="36" class="shrink-0 cursor-pointer rounded-lg bg-surface-950/80 border border-cyan-500/30 shadow-[0_0_12px_rgba(0,242,254,0.2)]" title="Antigravity Cognitive Engine State"></canvas>
+                  <div>
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                      <h3 class="font-heading font-bold text-sm text-white leading-tight">AI-Studio</h3>
+                      <span class="px-2 py-0.5 rounded text-[10px] bg-cyan-500/15 text-cyan-300 font-mono font-bold border border-cyan-500/30 shadow-sm" id="aiActiveModelBadge">openai/gpt-oss-120b</span>
+                      <span id="aiRateLimitBadge" class="hidden px-2 py-0.5 rounded text-[10px] bg-emerald-500/15 text-emerald-300 font-mono border border-emerald-500/30 shadow-sm" title="Groq Cloud Live Quota &amp; Rate Limits"></span>
+                      <span id="failoverIndicatorBadge" class="hidden px-1.5 py-0.5 rounded text-[9px] bg-amber-500/10 text-amber-300 font-mono border border-amber-500/30 items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> Key #1
+                      </span>
+                      <!-- Web Live and Jev HUD hidden visually from header per user specification while preserving DOM references -->
+                      <span id="webSearchActiveBadge" class="hidden"></span>
+                      <button type="button" id="jevStudioHud" onclick="toggleJevInspectorModal()" class="hidden" title="openJev-verdict-2.0 Decision Engine">
+                        <span id="jevStatusDot"></span>
+                        <span id="jevRouteLabel"></span>
+                        <span id="jevConfidenceLabel"></span>
+                        <span id="jevLatencyLabel"></span>
+                      </button>
+                    </div>
+                    <p class="text-[10px] text-zinc-400 font-mono mt-0.5 truncate max-w-[170px] xs:max-w-xs sm:max-w-md" id="aiActivePersonaBadge">Category: General • Specialist: Omni-Disciplinary Executive Assistant</p>
+                  </div>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                  <button onclick="toggleSessionsDrawer()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-surface-900 hover:bg-surface-850 border border-white/10 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm" title="Multi-Session History">
+                    <i data-lucide="history" class="w-3.5 h-3.5 text-cyan-400"></i>
+                    <span class="hidden sm:inline">Sessions</span>
+                    <span id="sessionCountBadge" class="px-1.5 py-0.2 rounded text-[9px] bg-cyan-500/20 text-cyan-300 font-mono">1</span>
+                  </button>
+                  <button onclick="openScheduledTasksModal()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-surface-900 hover:bg-surface-850 border border-white/10 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm" title="Autonomous Scheduled Tasks">
+                    <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-purple-400"></i>
+                    <span class="hidden sm:inline">Scheduled</span>
+                    <span id="scheduledCountBadge" class="hidden px-1.5 py-0.2 rounded-full text-[9px] bg-purple-500 text-white font-mono">0</span>
+                  </button>
+                  <button onclick="openAiConfigModal()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-surface-900 hover:bg-surface-850 border border-white/10 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 cursor-pointer transition-colors" title="Configure AI &amp; Personas">
+                    <i data-lucide="sliders" class="w-3.5 h-3.5 text-cyan-400"></i>
+                    <span class="hidden sm:inline">Settings</span>
+                  </button>
+                  <button onclick="clearAiChat()" class="p-1.5 rounded-xl hover:bg-rose-500/20 text-zinc-400 hover:text-rose-400 transition-colors" title="Clear Current Chat">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Chat Conversation Scroll Area -->
+              <div id="aiChatHistory" class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-6 bg-transparent font-sans text-[13px] leading-relaxed relative min-h-0 custom-scrollbar"></div>
+
+              <!-- Floating Input Bar -->
+              <div class="p-4 pt-1 z-10 relative shrink-0">
+                <form id="aiChatForm" class="relative max-w-4xl mx-auto" onsubmit="handleSendAiPrompt(event)">
+                  <!-- Antigravity Quoted Message Context Banner -->
+                  <div id="aiQuoteBanner" class="hidden mb-2 px-3 py-2 rounded-xl bg-surface-900/90 border border-cyan-500/30 flex items-center justify-between text-xs text-zinc-300 shadow-xl">
+                    <div class="flex items-center gap-2 overflow-hidden flex-1 mr-2">
+                      <div class="p-1 rounded-md bg-cyan-500/10 text-cyan-400 shrink-0">
+                        <i data-lucide="quote" class="w-3.5 h-3.5"></i>
+                      </div>
+                      <div class="truncate font-mono text-[11px] text-zinc-400">
+                        <span class="text-cyan-300 font-bold mr-1" id="aiQuoteRoleLabel">Replying:</span>
+                        <span id="aiQuotePreviewText" class="italic text-zinc-300"></span>
+                      </div>
+                    </div>
+                    <button type="button" onclick="clearQuotedMessage()" class="text-zinc-500 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors cursor-pointer" title="Cancel Quote">
+                      <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+
+                  <div class="relative bg-surface-900/80 backdrop-blur-xl border border-white/10 rounded-2xl focus-within:border-cyan-500/50 focus-within:ring-2 focus-within:ring-cyan-500/20 transition-all p-1.5 flex items-end shadow-2xl">
+                    <textarea id="aiPromptTextarea" rows="1" placeholder="Message AI-Studio, edit files, execute bash in microVM... (Ctrl+Enter)" class="w-full bg-transparent border-0 outline-none text-[13px] text-white pl-3 pr-2 py-2.5 resize-none max-h-40 custom-scrollbar" style="min-height: 42px;" oninput="autoResizeTextarea(this)" onkeydown="if(event.key === 'Enter' && (event.ctrlKey || event.metaKey || !event.shiftKey)){ event.preventDefault(); handleSendAiPrompt(event); }"></textarea>
+                    <button type="button" id="btnAiAbort" onclick="abortAgentLoop()" class="hidden px-2.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-mono font-bold border border-rose-500/30 flex items-center gap-1.5 mb-0.5 mr-1 cursor-pointer transition-colors" title="Abort Autonomous Agent Loop">
+                      <i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i> Abort
+                    </button>
+                    <button type="button" id="btnAiVoiceMode" onclick="window.toggleVoiceInteractionMode && window.toggleVoiceInteractionMode()" class="w-9 h-9 shrink-0 rounded-xl bg-white/5 hover:bg-cyan-500/20 text-cyan-300 hover:text-white border border-white/10 flex items-center justify-center shadow-lg transition-all mb-0.5 mr-1 cursor-pointer group" title="Full Voice Interaction Mode (100% Free Hands-Free Voice)">
+                      <i data-lucide="mic" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                    </button>
+                    <button type="submit" id="btnAiSend" class="w-9 h-9 shrink-0 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black flex items-center justify-center shadow-lg transition-colors mb-0.5 mr-0.5 cursor-pointer">
+                      <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-VIEW 2: ARTIFACTS & FILES CODESPACE (Full Width) -->
+          <div id="aiCodespaceColumn" class="hidden w-full h-full glass-panel rounded-2xl flex flex-col overflow-hidden relative border border-cyan-500/30 shadow-2xl transition-all duration-300">
+            <!-- IDE Top Header -->
+            <div class="px-3 sm:px-4 py-2 sm:py-2.5 border-b border-white/10 bg-surface-900/90 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <i data-lucide="folder-code" class="w-4 h-4 text-emerald-400"></i>
+                <span class="font-heading font-bold text-xs text-white truncate max-w-[130px] xs:max-w-xs sm:max-w-none">Artifacts Codespace</span>
+              </div>
+              <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <div class="flex bg-surface-950 p-0.5 rounded-lg border border-white/10 text-[10px] font-mono">
+                  <button onclick="setCodespaceView('preview')" id="btnCsViewPreview" class="px-2 sm:px-2.5 py-1 rounded text-zinc-400 hover:text-white cursor-pointer">Preview</button>
+                  <button onclick="setCodespaceView('editor')" id="btnCsViewEditor" class="px-2 sm:px-2.5 py-1 rounded bg-cyan-500 text-black font-bold cursor-pointer">Code</button>
+                  <button onclick="setCodespaceView('terminal')" id="btnCsViewTerminal" class="px-2 sm:px-2.5 py-1 rounded text-zinc-400 hover:text-white cursor-pointer">Terminal</button>
+                  <button onclick="setCodespaceView('split')" id="btnCsViewSplit" class="px-2 sm:px-2.5 py-1 rounded text-zinc-400 hover:text-white cursor-pointer">Split</button>
+                </div>
+                <button onclick="runActiveFile()" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-black text-xs font-bold flex items-center gap-1 hover:bg-emerald-400 transition-colors cursor-pointer" title="Execute Code or Reload HTML">
+                  <i data-lucide="play" class="w-3 h-3"></i> <span class="hidden xs:inline">Run</span>
+                </button>
+                <button onclick="switchAiSubTab('chat')" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white cursor-pointer flex items-center gap-1 text-xs" title="Return to Chat">
+                  <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                  <span class="hidden sm:inline">Back to Chat</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Advanced Sub-Bar: Breadcrumbs & Actions -->
+            <div class="px-3 py-1.5 bg-surface-950 border-b border-white/5 flex items-center justify-between text-xs font-mono shrink-0">
+              <div class="flex items-center gap-1.5 text-zinc-400">
+                <i data-lucide="folder" class="w-3.5 h-3.5 text-cyan-400"></i>
+                <span>vfs://</span>
+                <span id="csBreadcrumbFile" class="text-white font-bold truncate max-w-[140px] sm:max-w-none">index.html</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <label class="px-2 py-1 rounded hover:bg-emerald-500/10 text-emerald-400 flex items-center gap-1 text-[11px] cursor-pointer transition-colors" title="Upload Files into VFS">
+                  <i data-lucide="upload" class="w-3 h-3"></i><span>Upload</span>
+                  <input type="file" id="vfsUploadInput" multiple class="hidden" onchange="uploadVfsFiles(this.files)" />
+                </label>
+                <button onclick="promptCreateFile()" class="px-2 py-1 rounded hover:bg-white/5 text-cyan-400 flex items-center gap-1 text-[11px] cursor-pointer" title="Create File">
+                  <i data-lucide="file-plus" class="w-3 h-3"></i><span>+File</span>
+                </button>
+                <button onclick="promptCreateFolder()" class="px-2 py-1 rounded hover:bg-white/5 text-cyan-400 flex items-center gap-1 text-[11px] cursor-pointer" title="Create Folder">
+                  <i data-lucide="folder-plus" class="w-3 h-3"></i><span>+Folder</span>
+                </button>
+                <button onclick="renameActiveFile()" class="px-2 py-1 rounded hover:bg-white/5 text-zinc-400 hover:text-white flex items-center gap-1 text-[11px] cursor-pointer" title="Rename File">
+                  <i data-lucide="edit-2" class="w-3 h-3"></i>
+                </button>
+                <button onclick="deleteActiveFile()" class="px-2 py-1 rounded hover:bg-rose-500/20 text-rose-400 flex items-center gap-1 text-[11px] cursor-pointer" title="Delete File">
+                  <i data-lucide="trash" class="w-3 h-3"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- File Tabs Bar -->
+            <div class="px-2 pt-1.5 bg-surface-900/60 border-b border-white/5 flex items-center gap-1 overflow-x-auto no-scrollbar shrink-0 custom-scrollbar" id="codespaceFileTabs"></div>
+
+            <!-- Main Workspace: Explorer Tree + Code/Preview/Terminal -->
+            <div class="flex-1 flex min-h-0 relative bg-surface-950">
+              <!-- File Tree Sidebar -->
+              <div class="w-36 sm:w-48 border-r border-white/5 bg-surface-900/30 flex flex-col shrink-0 text-xs font-mono">
+                <div class="p-2 border-b border-white/5 text-[10px] uppercase tracking-wider text-zinc-500 font-bold flex justify-between items-center">
+                  <span>Explorer</span>
+                  <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                    <label class="hover:text-emerald-400 cursor-pointer text-zinc-400" title="Upload Files">
+                      <i data-lucide="upload-cloud" class="w-3 h-3"></i>
+                      <input type="file" multiple class="hidden" onchange="uploadVfsFiles(this.files)" />
+                    </label>
+                    <span id="vfsFileCount" class="text-cyan-400">0 files</span>
+                  </div>
+                </div>
+                <div id="vfsTreeContainer" class="flex-1 p-2 space-y-1 overflow-y-auto custom-scrollbar"></div>
+                <!-- VFS Storage Quota Bar & Telemetry -->
+                <div class="p-2.5 border-t border-white/10 bg-surface-950/80 font-mono text-[10px] space-y-1.5 shrink-0">
+                  <div class="flex items-center justify-between text-zinc-400">
+                    <span class="flex items-center gap-1" title="100% Free Sovereign Browser Storage"><i data-lucide="database" class="w-3 h-3 text-cyan-400"></i> Storage</span>
+                    <span id="vfsStoragePercent" class="text-cyan-300 font-semibold">0%</span>
+                  </div>
+                  <div class="w-full bg-zinc-800/80 rounded-full h-1.5 overflow-hidden border border-white/5">
+                    <div id="vfsStorageBar" class="bg-gradient-to-r from-cyan-400 to-blue-500 h-full rounded-full transition-all duration-300" style="width: 2%;"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-zinc-500 text-[9px]">
+                    <span id="vfsStorageText" class="truncate font-mono">0 KB / 1 GB (Free)</span>
+                    <span id="vfsStorageChars" class="truncate font-mono text-zinc-400">0 chars</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Code Editor Container -->
+              <div id="csEditorContainer" class="flex-1 h-full flex-col border-r border-white/5 relative flex">
+                <textarea id="csCodeEditor" oninput="onEditorContentChange()" class="w-full flex-1 bg-surface-950 p-4 font-mono text-xs text-zinc-200 outline-none resize-none leading-relaxed selection:bg-cyan-500 selection:text-black custom-scrollbar"></textarea>
+              </div>
+
+              <!-- Live Browser Preview Container -->
+              <div id="csPreviewContainer" class="hidden flex-1 h-full bg-white relative">
+                <iframe id="csPreviewFrame" sandbox="allow-scripts allow-modals allow-forms" class="w-full h-full border-0 bg-white"></iframe>
+              </div>
+
+              <!-- Embedded Terminal Container -->
+              <div id="csTerminalContainer" class="hidden flex-1 h-full bg-[#0d1117] flex-col relative font-mono text-[11px] overflow-hidden">
+                <div id="csTermOutput" class="flex-1 overflow-y-auto p-4 space-y-1.5 text-zinc-300 leading-relaxed whitespace-pre-wrap break-all custom-scrollbar">
+                  <div class="text-cyan-400 font-bold">S-H Embedded MicroVM CLI [Smart Home]</div>
+                  <div class="text-zinc-500">Autonomous loop execution output will stream here.</div>
+                </div>
+                <form onsubmit="handleIdeTerminalCommand(event)" class="border-t border-white/5 bg-black/50 flex items-center p-2 shrink-0">
+                  <span class="text-emerald-400 font-bold mr-2">➜</span>
+                  <input type="text" id="csTermInput" class="flex-1 bg-transparent outline-none text-white text-xs font-mono" placeholder="Execute terminal command in mounted VFS..." autocomplete="off">
+                </form>
+              </div>
+            </div>
+
+            <!-- Codespace Status Footer -->
+            <div class="px-4 py-2 border-t border-white/10 bg-surface-900/90 font-mono text-[11px] flex justify-between items-center text-zinc-400 shrink-0">
+              <span id="csStatusBadge" class="flex items-center gap-1.5 text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Runtime Synced
+              </span>
+              <div class="flex items-center gap-3">
+                <button onclick="exportCodespaceZip()" class="hover:text-cyan-300 flex items-center gap-1 cursor-pointer"><i data-lucide="download" class="w-3 h-3"></i> Export Bundle</button>
+                <button onclick="openCodespacePopout()" class="hover:text-cyan-300 flex items-center gap-1 cursor-pointer"><i data-lucide="external-link" class="w-3 h-3"></i> Popout</button>
+              </div>
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+
+
+      <!-- ===================================================================== -->
+      <!-- TAB 7: QUANTUM TERMINAL CLI (Agentic E2B MicroVM)                     -->
+      <!-- ===================================================================== -->
+      <section id="tab-terminal" class="tab-pane space-y-3 hidden h-full flex flex-col min-w-0 overflow-x-hidden">
+        <div class="glass-panel rounded-2xl p-3 sm:p-4 flex-1 flex flex-col min-h-0 space-y-3 min-w-0 overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2 border-b border-white/5 shrink-0 min-w-0">
+            <div class="flex items-center gap-2 font-mono text-xs min-w-0 max-w-full">
+              <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-rose-500 shrink-0"></span>
+              <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-500 shrink-0"></span>
+              <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-500 shrink-0"></span>
+              <span class="text-zinc-400 ml-1 truncate min-w-0">godx-terminal <span class="hidden sm:inline">— E2B Firecracker MicroVM</span></span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] font-mono text-zinc-500 shrink-0">Use <span class="text-cyan-400 font-bold">ai &lt;command&gt;</span> for Agent</div>
+          </div>
+          
+          <div id="terminalScreen" class="bg-surface-950/95 rounded-xl p-3 sm:p-5 font-mono text-xs text-zinc-300 flex-1 overflow-y-auto overflow-x-hidden space-y-2 border border-white/5 leading-relaxed custom-scrollbar break-words">
+            <div class="text-cyan-400 font-bold">S-H Quantum Terminal [Smart Home Linux MicroVM]</div>
+            <div class="text-zinc-500 break-words">VFS Files automatically mounted. Execute bash, node, python, or use autonomous agent mode.</div>
+            <div class="border-b border-white/5 my-2"></div>
+          </div>
+
+          <form onsubmit="handleTerminalCommand(event)" class="flex items-center gap-2 shrink-0 bg-surface-900/60 p-1.5 sm:p-2 rounded-xl border border-white/5 min-w-0">
+            <span class="font-mono text-xs text-cyan-400 font-bold pl-1 shrink-0"><span class="hidden sm:inline">sovereign@microvm:</span>~$</span>
+            <input type="text" id="terminalInput" autocomplete="off" onkeydown="handleTerminalKeyDown(event)" placeholder="ls -la, python3 script.py, ai create a server in node.js, clear..." class="w-full min-w-0 bg-transparent border-0 outline-none text-white font-mono text-xs px-2 py-1.5" />
+            <button type="submit" class="btn-gradient px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs font-mono font-bold text-black cursor-pointer shrink-0">Run</button>
+          </form>
+        </div>
+      </section>
+
+
+
+      <!-- ===================================================================== -->
+      <!-- TAB 9: NOTES MARKDOWN (Notes Vault Pro)                              -->
+      <!-- ===================================================================== -->
+      <section id="tab-scratchpad" class="tab-pane space-y-3 hidden h-full flex flex-col min-h-0">
+        <div class="glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          
+          <!-- Markdown Formatting Tools -->
+          <div class="flex items-center gap-1 bg-surface-900/90 p-1 rounded-xl border border-white/10 text-xs overflow-x-auto no-scrollbar max-w-full">
+            <button onclick="insertMd('**', '**')" class="p-1.5 rounded hover:bg-white/10 text-zinc-300 hover:text-white font-bold cursor-pointer transition-colors" title="Bold (Ctrl+B)">B</button>
+            <button onclick="insertMd('*', '*')" class="p-1.5 rounded hover:bg-white/10 text-zinc-300 hover:text-white italic cursor-pointer transition-colors" title="Italic (Ctrl+I)">I</button>
+            <button onclick="insertMd('~~', '~~')" class="p-1.5 rounded hover:bg-white/10 text-zinc-300 hover:text-white line-through cursor-pointer transition-colors" title="Strikethrough">S</button>
+            <button onclick="insertMd('`', '`')" class="p-1.5 rounded hover:bg-white/10 text-pink-300 font-mono cursor-pointer transition-colors" title="Inline Code">`c`</button>
+            <div class="w-px h-4 bg-white/10 mx-1 shrink-0"></div>
+            <button onclick="insertMd('# ')" class="p-1.5 rounded hover:bg-white/10 text-zinc-300 hover:text-white font-mono font-bold cursor-pointer transition-colors" title="Heading 1">H1</button>
+            <button onclick="insertMd('## ')" class="p-1.5 rounded hover:bg-white/10 text-zinc-300 hover:text-white font-mono font-bold cursor-pointer transition-colors" title="Heading 2">H2</button>
+            <button onclick="insertMd('### ')" class="p-1.5 rounded hover:bg-white/10 text-zinc-300 hover:text-white font-mono cursor-pointer transition-colors" title="Heading 3">H3</button>
+            <div class="w-px h-4 bg-white/10 mx-1 shrink-0"></div>
+            <button onclick="insertMd('- [ ] ')" class="p-1.5 rounded hover:bg-white/10 text-cyan-400 hover:text-white cursor-pointer transition-colors" title="Interactive Task Checkbox"><i data-lucide="check-square" class="w-3.5 h-3.5"></i></button>
+            <button onclick="insertMd('> ')" class="p-1.5 rounded hover:bg-white/10 text-zinc-300 hover:text-white cursor-pointer transition-colors" title="Blockquote"><i data-lucide="quote" class="w-3.5 h-3.5"></i></button>
+            <button onclick="insertMd('```javascript\n', '\n```')" class="p-1.5 rounded hover:bg-white/10 text-zinc-300 hover:text-white cursor-pointer transition-colors" title="Code Block"><i data-lucide="code" class="w-3.5 h-3.5"></i></button>
+            <button onclick="insertMd('| Col 1 | Col 2 |\n|---|---|\n| Val 1 | Val 2 |\n')" class="p-1.5 rounded hover:bg-white/10 text-zinc-300 hover:text-white cursor-pointer transition-colors" title="Table"><i data-lucide="table" class="w-3.5 h-3.5"></i></button>
+          </div>
+
+          <!-- Note Stats (Words, Chars, Read Time) -->
+          <div class="flex items-center gap-2.5 text-xs font-mono text-zinc-400 bg-surface-900/60 px-3 py-1.5 rounded-xl border border-white/5">
+            <span id="noteWordCount">0 words</span>
+            <span>•</span>
+            <span id="noteCharCount">0 chars</span>
+            <span>•</span>
+            <span id="noteReadTime" class="text-cyan-400">0 min read</span>
+          </div>
+
+          <!-- View Mode Switcher -->
+          <div class="flex items-center gap-1 bg-surface-900/90 p-1 rounded-xl border border-white/10 text-xs font-mono">
+            <button onclick="setNoteViewMode('split')" id="btnNoteViewSplit" class="px-2.5 py-1 rounded bg-sky-500 text-black font-bold cursor-pointer transition-colors">Split</button>
+            <button onclick="setNoteViewMode('editor')" id="btnNoteViewEditor" class="px-2.5 py-1 rounded text-zinc-400 hover:text-white cursor-pointer transition-colors">Editor</button>
+            <button onclick="setNoteViewMode('preview')" id="btnNoteViewPreview" class="px-2.5 py-1 rounded text-zinc-400 hover:text-white cursor-pointer transition-colors">Preview</button>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex items-center gap-1.5">
+            <input type="file" id="noteUploadInput" accept=".txt,.md" class="hidden" onchange="handleNoteUpload(event)" />
+            <button onclick="document.getElementById('noteUploadInput').click()" class="p-2 rounded-xl bg-surface-900 hover:bg-surface-850 text-zinc-300 hover:text-white border border-white/10 cursor-pointer transition-colors" title="Import .txt / .md"><i data-lucide="upload" class="w-4 h-4"></i></button>
+            <button onclick="createNewNote()" class="px-3 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-mono cursor-pointer flex items-center gap-1 transition-colors"><i data-lucide="plus" class="w-3.5 h-3.5"></i> New Note</button>
+            <button onclick="renameCurrentNote()" class="p-2 rounded-xl bg-surface-900 hover:bg-surface-850 text-zinc-300 hover:text-white border border-white/10 cursor-pointer transition-colors" title="Rename Note"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+            <button onclick="deleteCurrentNote()" class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 cursor-pointer transition-colors" title="Delete Note"><i data-lucide="trash" class="w-4 h-4"></i></button>
+            <button onclick="downloadNoteFile()" class="p-2 rounded-xl bg-surface-900 hover:bg-surface-850 text-zinc-300 hover:text-white border border-white/10 cursor-pointer transition-colors" title="Download .md"><i data-lucide="download" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+
+        <!-- Note Tabs List -->
+        <div id="noteTabsContainer" class="flex gap-2 overflow-x-auto pb-1 text-xs font-mono shrink-0 custom-scrollbar"></div>
+
+        <!-- Notes Split / Full Editor & Preview Grid -->
+        <div id="noteLayoutGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1 min-h-0 overflow-y-auto lg:overflow-hidden">
+          <textarea id="adminScratchpad" oninput="onNoteContentChange()" placeholder="Type notes here in Markdown... (Markdown formatting supported)" class="godx-input w-full p-4 font-mono text-xs resize-none h-full min-h-[220px] lg:min-h-0 leading-relaxed custom-scrollbar"></textarea>
+          <div id="notePreviewCol" class="bg-surface-950 p-6 rounded-xl border border-white/10 overflow-y-auto text-xs text-zinc-300 space-y-3 font-sans h-full min-h-[220px] lg:min-h-0 leading-relaxed custom-scrollbar select-text"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 11: GOOGLE CALENDAR REPLICA & AI REAL-LIFE SCHEDULER               -->
+      <!-- ===================================================================== -->
+      <section id="tab-calendar" class="tab-pane hidden flex flex-col h-[calc(100vh-105px)] space-y-3 overflow-x-hidden max-w-full">
+        <!-- Top Calendar Header Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3 bg-surface-900/80 rounded-2xl border border-white/10 shrink-0 shadow-lg">
+          <!-- Left: Drawer Toggle, Today, Steppers, Month/Year Title -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button onclick="LuminaCalendar.toggleMiniSidebar()" class="p-2 rounded-xl bg-surface-850 hover:bg-surface-800 text-zinc-400 hover:text-white border border-white/10 cursor-pointer transition-colors" title="Toggle Drawer" aria-label="Toggle Calendar Drawer">
+              <i data-lucide="panel-left" class="w-4 h-4"></i>
+            </button>
+            <button onclick="LuminaCalendar.goToToday()" class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-mono text-xs font-bold border border-white/10 cursor-pointer transition-colors">
+              Today
+            </button>
+            <div class="flex items-center bg-surface-850 rounded-xl border border-white/10 p-0.5">
+              <button onclick="LuminaCalendar.navigateCalendar(-1)" class="p-1.5 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white cursor-pointer transition-colors" aria-label="Previous">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <button onclick="LuminaCalendar.navigateCalendar(1)" class="p-1.5 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white cursor-pointer transition-colors" aria-label="Next">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <h2 id="calHeaderTitle" class="text-sm sm:text-base font-heading font-bold text-white tracking-wide ml-1">September 2026</h2>
+          </div>
+
+          <!-- Center: Search Filter Input -->
+          <div class="relative flex-1 max-w-xs min-w-[160px] hidden md:block">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-2.5"></i>
+            <input type="text" id="calSearchInput" oninput="LuminaCalendar.handleSearchInput(event)" placeholder="Search events..." class="godx-input w-full pl-8 pr-3 py-1.5 text-xs font-mono" />
+          </div>
+
+          <!-- Right: Sync Status, View Selector, + Create Button -->
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+            <!-- Google Sync Badge -->
+            <button onclick="LuminaCalendar.openSyncModal()" id="calSyncStatusBadge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-surface-850 text-zinc-400 border border-white/10 hover:text-white cursor-pointer transition-colors" title="Google Calendar Sync Settings">
+              <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span> <span class="text-[10px]">Local Sovereign</span>
+            </button>
+
+            <!-- Google Segmented View Pill Buttons (Desktop) -->
+            <div class="hidden xl:flex items-center bg-surface-950/80 p-0.5 rounded-xl border border-white/10 text-xs font-mono">
+              <button id="btnCalView-month" onclick="LuminaCalendar.setView('month')" class="cal-view-tab-btn px-3 py-1.5 rounded-lg text-black font-bold btn-gradient shadow-md shadow-cyan-500/20 transition-all cursor-pointer">Month</button>
+              <button id="btnCalView-week" onclick="LuminaCalendar.setView('week')" class="cal-view-tab-btn px-3 py-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer font-medium">Week</button>
+              <button id="btnCalView-day" onclick="LuminaCalendar.setView('day')" class="cal-view-tab-btn px-3 py-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer font-medium">Day</button>
+              <button id="btnCalView-fourday" onclick="LuminaCalendar.setView('fourday')" class="cal-view-tab-btn px-3 py-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer font-medium">4 Days</button>
+              <button id="btnCalView-agenda" onclick="LuminaCalendar.setView('agenda')" class="cal-view-tab-btn px-3 py-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer font-medium">Schedule</button>
+              <button id="btnCalView-year" onclick="LuminaCalendar.setView('year')" class="cal-view-tab-btn px-3 py-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer font-medium">Year</button>
+            </div>
+
+            <!-- View Selector Dropdown (Mobile/Tablet & Fallback) -->
+            <select id="calViewSelect" onchange="LuminaCalendar.setView(this.value)" class="xl:hidden godx-input px-2.5 py-1.5 text-xs font-mono cursor-pointer font-bold">
+              <option value="month">Month</option>
+              <option value="week">Week</option>
+              <option value="day">Day</option>
+              <option value="fourday">4 Days</option>
+              <option value="agenda">Schedule</option>
+              <option value="year">Year</option>
+            </select>
+
+            <!-- + Create Button -->
+            <button onclick="LuminaCalendar.openEventModal()" class="px-3.5 py-1.5 rounded-xl btn-gradient text-black font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-cyan-500/20 cursor-pointer transition-all hover:scale-102">
+              <i data-lucide="plus" class="w-4 h-4"></i> <span class="hidden sm:inline">Create</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Body: Collapsible Left Drawer + Active Calendar View Container -->
+        <div class="flex-1 flex gap-3 min-h-0 overflow-hidden">
+          <!-- Left Collapsible Mini Drawer -->
+          <div id="calMiniSidebar" class="hidden md:flex w-64 shrink-0 flex-col gap-3 overflow-y-auto custom-scrollbar p-3 bg-surface-900/60 rounded-2xl border border-white/5 transition-all">
+            <!-- Mini Month Calendar -->
+            <div id="calMiniMonthContainer"></div>
+
+
+            <!-- My Calendars Categories -->
+            <div class="p-2.5 bg-surface-950/50 rounded-xl border border-white/5 space-y-1">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-bold px-2 py-1">My Calendars</div>
+              <div id="calCategoryFiltersContainer" class="space-y-0.5"></div>
+            </div>
+
+            <!-- Sync & Export Actions -->
+            <div class="p-2.5 bg-surface-950/50 rounded-xl border border-white/5 space-y-2 mt-auto text-xs font-mono">
+              <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold px-1">Sync &amp; Export</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="LuminaCalendar.exportToIcs()" class="p-2 rounded-lg bg-surface-900 hover:bg-surface-850 text-zinc-300 hover:text-white border border-white/10 text-[11px] flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Export universal .ics file">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i> Export .ics
+                </button>
+                <input type="file" id="calIcsFileInput" accept=".ics" class="hidden" onchange="const file = this.files[0]; if (file) { const reader = new FileReader(); reader.onload = e => LuminaCalendar.importFromIcs(e.target.result); reader.readAsText(file); }" />
+                <button onclick="document.getElementById('calIcsFileInput').click()" class="p-2 rounded-lg bg-surface-900 hover:bg-surface-850 text-zinc-300 hover:text-white border border-white/10 text-[11px] flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Import universal .ics file">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import .ics
+                </button>
+              </div>
+              <button onclick="LuminaCalendar.openSyncModal()" class="w-full py-1.5 px-2 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/20 text-[11px] flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                <i data-lucide="link" class="w-3.5 h-3.5"></i> Google Account Sync
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Calendar View Canvas -->
+          <div id="calendarViewContainer" class="flex-1 min-w-0 h-full overflow-hidden">
+            <!-- Dynamic Month / Week / Day / Agenda / Year renders here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 10: SETTINGS                                                      -->
+      <!-- ===================================================================== -->
+      <section id="tab-controls" class="tab-pane space-y-4 hidden">
+        <!-- Settings Sub-Tabs Navigation -->
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+            <button id="btnSettingsGeneral" onclick="switchSettingsSubTab('general')" class="settings-subtab-btn flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 cursor-pointer">
+              <i data-lucide="sliders" class="w-3.5 h-3.5"></i> System Preferences
+            </button>
+            <button id="btnSettingsAdmin" onclick="switchSettingsSubTab('admin')" class="settings-subtab-btn flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold transition-all text-zinc-400 hover:text-white border border-transparent cursor-pointer">
+              <i data-lucide="key" class="w-3.5 h-3.5"></i> Admin Security
+            </button>
+          </div>
+        </div>
+
+        <!-- General Settings Pane -->
+        <div id="settingsGeneralPane" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="glass-panel rounded-2xl p-5 space-y-4">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-cyan-400"></i> Frame Sandbox Policy</h3>
+            <label class="flex justify-between p-3 rounded-xl bg-surface-900 text-xs cursor-pointer">
+              <span>Allow Scripts in Iframes</span>
+              <input type="checkbox" id="checkAllowScripts" checked class="w-4 h-4 accent-cyan-500"/>
+            </label>
+            <button onclick="applySandboxPolicy()" class="w-full py-2.5 rounded-xl bg-cyan-500 text-black text-xs font-bold cursor-pointer">Apply Strict Policy</button>
+          </div>
+          <div class="glass-panel rounded-2xl p-5 space-y-4">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 text-amber-400"></i> Accent Theme Engine</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+              <button onclick="setDashboardTheme('cyan')" class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-300 cursor-pointer border border-cyan-500/20">Cyan</button>
+              <button onclick="setDashboardTheme('emerald')" class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-300 cursor-pointer border border-emerald-500/20">Matrix</button>
+              <button onclick="setDashboardTheme('amber')" class="p-2.5 rounded-xl bg-amber-500/10 text-amber-300 cursor-pointer border border-amber-500/20">Solar</button>
+              <button onclick="setDashboardTheme('rose')" class="p-2.5 rounded-xl bg-rose-500/10 text-rose-300 cursor-pointer border border-rose-500/20">Laser</button>
+            </div>
+            <input type="color" onchange="applyCustomAccentColor(this.value)" class="w-full h-9 cursor-pointer rounded-xl bg-surface-900 border border-white/10 mt-1" />
+          </div>
+          <div class="glass-panel rounded-2xl p-5 space-y-4">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="hard-drive" class="w-4 h-4 text-sky-400"></i> Storage Vault Management</h3>
+            <button onclick="exportDashboardConfig()" class="w-full py-2.5 rounded-xl bg-surface-850 hover:bg-surface-800 text-zinc-300 text-xs font-semibold cursor-pointer">Export Configuration JSON</button>
+            <button onclick="flushWorkspaceCache()" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-semibold cursor-pointer">Flush Local Browser Cache</button>
+          </div>
+        </div>
+
+        <!-- Admin Access Pane -->
+        <div id="settingsAdminPane" class="hidden space-y-4"></div>
+      </section>
+      <section id="tab-adblock" class="tab-pane hidden h-full flex flex-col gap-3 sm:gap-4 min-h-0 overflow-y-auto overflow-x-hidden custom-scrollbar pr-1 pb-6"></section>
+      <section id="tab-smartlock" class="tab-pane hidden h-full flex flex-col gap-3 sm:gap-4 min-h-0 overflow-y-auto overflow-x-hidden custom-scrollbar pr-1 pb-6"></section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB: SMART HOME & ALEXA DEVICES (Amazon India .in Sovereign Hub)     -->
+      <!-- ===================================================================== -->
+            <section id="tab-devices" class="tab-pane hidden h-full flex flex-col min-h-0 overflow-y-auto overflow-x-hidden custom-scrollbar pr-1 pb-4">
+        <div class="max-w-xl mx-auto w-full flex flex-col gap-3 flex-1 pb-2">
+          
+          <!-- Top App Bar matching Alexa Mobile App -->
+          <div class="flex items-center justify-between pt-1 pb-2 shrink-0">
+            <div class="flex items-center gap-3">
+              <button onclick="switchTab('tab-overview')" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 text-white flex items-center justify-center transition-all cursor-pointer" title="Back to Mission Control" aria-label="Back">
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+              </button>
+              <div>
+                <div class="flex items-center gap-1.5 text-xs text-zinc-400 font-medium">
+                  <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-amber-400"></i>
+                  <span>Devices</span>
+                  <span id="alexaSyncBadge" class="ml-2 text-[10px] text-emerald-400 font-mono">amazon.in</span>
+                </div>
+                <h1 class="text-2xl font-bold font-heading text-white tracking-tight">Devices</h1>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="LuminaAlexa.openAddDeviceModal()" class="w-9 h-9 rounded-full bg-surface-900 border border-white/10 hover:bg-white/10 text-white flex items-center justify-center transition-all cursor-pointer" title="Add Device" aria-label="Add Device">
+                <i data-lucide="plus" class="w-5 h-5"></i>
+              </button>
+              <button onclick="LuminaAlexa.openSettingsModal()" class="w-9 h-9 rounded-full bg-surface-900 border border-white/10 hover:bg-white/10 text-zinc-300 flex items-center justify-center transition-all cursor-pointer" title="Alexa Settings & Region" aria-label="Settings">
+                <i data-lucide="sliders" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Search and Filter Bar matching Alexa Mobile App -->
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="LuminaAlexa.toggleSearch()" class="w-9 h-9 rounded-full bg-[#111726] border border-white/10 hover:bg-white/10 text-zinc-300 flex items-center justify-center shrink-0 transition-all cursor-pointer" title="Search Devices" aria-label="Search">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Device Type Filter Pill -->
+            <div class="relative inline-block">
+              <select onchange="LuminaAlexa.filterCategory(this.value)" class="appearance-none bg-[#111726] hover:bg-[#161e31] text-zinc-200 text-xs font-semibold px-4 py-2 pr-7 rounded-full border border-white/10 cursor-pointer outline-none transition-all">
+                <option value="All">Device Type ▾</option>
+                <option value="All">All Types</option>
+                <option value="TV & Media">TV &amp; Media</option>
+                <option value="Climate">Climate (AC)</option>
+                <option value="Cleaning">Cleaning (Vacuum)</option>
+                <option value="Power & Network">Power &amp; Network</option>
+              </select>
+            </div>
+
+            <!-- Sort By Filter Pill -->
+            <div class="relative inline-block">
+              <select onchange="LuminaAlexa.setSort(this.value)" class="appearance-none bg-[#111726] hover:bg-[#161e31] text-zinc-200 text-xs font-semibold px-4 py-2 pr-7 rounded-full border border-white/10 cursor-pointer outline-none transition-all">
+                <option value="default">Sort By ▾</option>
+                <option value="default">Default</option>
+                <option value="name">Name (A-Z)</option>
+                <option value="status">Status (Online First)</option>
+              </select>
+            </div>
+
+            <span id="alexaOnlineBadge" class="ml-auto hidden text-[11px] font-mono text-zinc-400"></span>
+          </div>
+
+          <!-- Collapsible Search Input -->
+          <div id="alexaSearchInputContainer" class="hidden shrink-0 transition-all">
+            <input type="text" id="alexaSearchInput" oninput="LuminaAlexa.filterSearch(this.value)" placeholder="Search devices by name, type, or room..." class="godx-input w-full px-3.5 py-2 text-xs font-mono rounded-xl bg-[#0b101c] border border-white/10" />
+          </div>
+
+          <!-- Devices Vertical Stack matching Alexa Mobile App -->
+          <div id="alexaDevicesGrid" class="flex flex-col gap-2.5 w-full"></div>
+
+          <!-- Scenes Section -->
+          <div class="mt-4 shrink-0">
+            <h3 class="text-base font-bold text-white tracking-wide mb-2.5">Scenes</h3>
+            <div id="alexaRoutinesRow" class="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar"></div>
+          </div>
+
+          <!-- Bottom Pinned Floating "Ask Alexa" Capsule Bar with Mic -->
+          <div class="sticky bottom-0 z-30 w-full pt-4 pb-1 bg-gradient-to-t from-[#030712] via-[#030712]/95 to-transparent mt-auto">
+            <div class="rounded-full bg-[#0b101c]/95 backdrop-blur-xl border-2 border-sky-500/70 shadow-[0_0_24px_rgba(14,165,233,0.35)] px-4 py-2.5 flex items-center justify-between gap-3 transition-all focus-within:border-sky-400 focus-within:shadow-[0_0_30px_rgba(14,165,233,0.5)]">
+              <input type="text" id="alexaVoiceInput" placeholder="Ask Alexa" class="bg-transparent border-0 outline-none text-white placeholder-zinc-400 text-sm font-medium w-full" onkeydown="if(event.key==='Enter') LuminaAlexa.sendVoiceDirective(this)" />
+              <button id="alexaMicBtn" onclick="LuminaAlexa.toggleSpeechRecognition()" class="w-8 h-8 rounded-full bg-sky-500/20 hover:bg-sky-500/30 text-sky-400 flex items-center justify-center shrink-0 transition-all cursor-pointer" title="Speak to Alexa" aria-label="Voice Command">
+                <i data-lucide="mic" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+  </div> <!-- /app-root -->
+
+  <!-- ========================================================================= -->
+  <!-- FLOATING MODAL: AI-LLM CONFIGURATION (Pop-up via Button)                  -->
+  <!-- ========================================================================= -->
+  <div id="aiConfigModal" style="display: none;" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 opacity-0 transition-opacity duration-200">
+    <div class="glass-panel max-w-lg w-[94vw] sm:w-full p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-cyan-500/30 shadow-2xl relative transform scale-95 transition-transform duration-200 space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 class="font-heading font-bold text-base text-white flex items-center gap-2">
+          <i data-lucide="sliders" class="w-4 h-4 text-cyan-400"></i> AI-Studio Settings
+        </h3>
+        <button onclick="closeAiConfigModal()" class="p-1 rounded-lg text-zinc-400 hover:text-white cursor-pointer" aria-label="Close Settings"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <!-- Execution Mode Selector -->
+      <div class="space-y-1.5">
+        <label class="text-xs font-mono text-zinc-400">Execution Engine &amp; Provider Pool:</label>
+        <select id="modalAiProviderSelect" class="godx-input w-full px-3 py-2 text-xs font-mono cursor-pointer" onchange="onModalProviderChange()">
+          <option value="hybrid_pool">⚡ Universal Hybrid Engine (Groq Cloud + NVIDIA NIM) — Default</option>
+          <option value="groq_pool">Groq Cloud Pool (Multi-Key Auto-Failover)</option>
+          <option value="nvidia_pool">NVIDIA NIM Cloud Pool (Multi-Key Auto-Failover)</option>
+          <option value="custom">Direct Custom Endpoint &amp; API Key</option>
+        </select>
+      </div>
+
+      <!-- Dedicated Personal API Keys & Custom Endpoint -->
+      <div id="modalCustomAiKeyWrapper" class="space-y-2.5 p-3 bg-surface-900/80 border border-cyan-500/20 rounded-xl">
+        <div class="space-y-1">
+          <div class="flex items-center justify-between">
+            <label for="modalGroqApiKey" class="text-xs font-mono text-cyan-300">Groq API Key (GROQ_API_KEY):</label>
+            <span class="text-[10px] text-zinc-400 font-mono">console.groq.com</span>
+          </div>
+          <input type="password" id="modalGroqApiKey" placeholder="Paste personal GROQ_API_KEY (gsk_...)" class="godx-input w-full px-3 py-2 text-xs font-mono" oninput="saveAiConfigFromModal()" />
+        </div>
+        <div class="space-y-1">
+          <div class="flex items-center justify-between">
+            <label for="modalNvidiaApiKey" class="text-xs font-mono text-cyan-300">NVIDIA API Key (NVIDIA_API_KEY):</label>
+            <span class="text-[10px] text-zinc-400 font-mono">build.nvidia.com</span>
+          </div>
+          <input type="password" id="modalNvidiaApiKey" placeholder="Paste personal NVIDIA_API_KEY (nvapi-...)" class="godx-input w-full px-3 py-2 text-xs font-mono" oninput="saveAiConfigFromModal()" />
+        </div>
+        <input type="hidden" id="modalCustomAiKey" />
+        <div id="modalCustomEndpointRow" class="hidden space-y-1">
+          <label for="modalCustomAiEndpoint" class="text-xs font-mono text-zinc-400">Custom Endpoint URL (Optional):</label>
+          <input type="text" id="modalCustomAiEndpoint" placeholder="https://api.groq.com/openai/v1/chat/completions" class="godx-input w-full px-3 py-2 text-xs font-mono" oninput="saveAiConfigFromModal()" />
+        </div>
+      </div>
+
+      <!-- Tri-State Capability Toggles -->
+      <div class="space-y-2 p-3 bg-surface-900/80 border border-white/5 rounded-2xl">
+        <div class="text-[11px] font-mono text-cyan-300 uppercase tracking-wider font-bold mb-1">Autonomous Capabilities &amp; Permissions</div>
+        
+        <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+          <div>
+            <label for="modalCheckWebSearch" class="text-xs font-bold text-white cursor-pointer block">Live Internet &amp; Web Search</label>
+            <span class="text-[10px] text-zinc-400">Autonomous DuckDuckGo live knowledge discovery</span>
+          </div>
+          <input type="checkbox" id="modalCheckWebSearch" onchange="saveAiConfigFromModal()" class="w-4 h-4 accent-cyan-400 cursor-pointer rounded" />
+        </div>
+
+        <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+          <div>
+            <label for="modalCheckVfs" class="text-xs font-bold text-white cursor-pointer block">Virtual File System (VFS)</label>
+            <span class="text-[10px] text-zinc-400">Read, write, edit, and audit workspace artifacts</span>
+          </div>
+          <input type="checkbox" id="modalCheckVfs" onchange="saveAiConfigFromModal()" class="w-4 h-4 accent-cyan-400 cursor-pointer rounded" checked />
+        </div>
+
+        <div class="flex items-center justify-between py-1.5">
+          <div>
+            <label for="modalCheckTerminal" class="text-xs font-bold text-white cursor-pointer block">Terminal &amp; MicroVM Execution</label>
+            <span class="text-[10px] text-zinc-400">Execute bash &amp; python scripts in Firecracker MicroVM</span>
+          </div>
+          <input type="checkbox" id="modalCheckTerminal" onchange="saveAiConfigFromModal()" class="w-4 h-4 accent-cyan-400 cursor-pointer rounded" checked />
+        </div>
+      </div>
+
+      <!-- Model Selector -->
+      <div class="space-y-1.5">
+        <label class="text-xs font-mono text-zinc-400">Active Model:</label>
+        <select id="modalAiModelSelect" class="godx-input w-full px-3 py-2 text-xs font-mono cursor-pointer" onchange="saveAiConfigFromModal()">
+          <optgroup label="🧠 Groq Cloud • High-Throughput &amp; Reasoning (Default)">
+            <option value="openai/gpt-oss-120b" selected>openai/gpt-oss-120b (Groq Cloud • Flagship Reasoning &amp; Tool Use)</option>
+            <option value="openai/gpt-oss-20b">openai/gpt-oss-20b (Groq Cloud • Fast Reasoning • 1000 T/s)</option>
+            <option value="qwen/qwen3.8-27b">qwen/qwen3.8-27b (Groq Cloud • Vision, Reasoning &amp; Tools)</option>
+            <option value="mixtral-8x7b-32768">mixtral-8x7b-32768 (Groq Cloud • MoE High Precision)</option>
+            <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile (Groq Cloud • Enterprise Versatile)</option>
+            <option value="llama-3.1-8b-instant">llama-3.1-8b-instant (Groq Cloud • Enterprise Low Latency)</option>
+          </optgroup>
+          <optgroup label="⚡ NVIDIA NIM • Enterprise Frontier Cloud">
+            <option value="llama-3.3-70b-instruct">llama-3.3-70b-instruct (NVIDIA NIM • Premier Versatile)</option>
+            <option value="nvidia/llama-3.1-nemotron-70b-instruct">nvidia/llama-3.1-nemotron-70b-instruct (NVIDIA NIM • Premier 70B Reasoning)</option>
+            <option value="nvidia/llama-3.1-nemotron-51b-instruct">nvidia/llama-3.1-nemotron-51b-instruct (NVIDIA NIM • Balanced Flagship)</option>
+            <option value="nvidia/nemotron-nano-3-30b-a3b">nvidia/nemotron-nano-3-30b-a3b (NVIDIA NIM • Instant Speed)</option>
+            <option value="meta/codellama-70b">meta/codellama-70b (NVIDIA NIM • Full-Stack Architecture)</option>
+            <option value="deepseek-ai/deepseek-r1">deepseek-ai/deepseek-r1 (NVIDIA NIM • Deep Mathematical Reasoning)</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <!-- 2-Tier Personas: Main Category Dropdown -->
+      <div class="space-y-1.5">
+        <label class="text-xs font-mono text-cyan-300 font-bold">1. Main Category (30 Global Domains):</label>
+        <select id="modalAiCategorySelect" class="godx-input w-full px-3 py-2 text-xs font-mono cursor-pointer" onchange="onModalCategoryChange()"></select>
+      </div>
+
+      <!-- 2-Tier Personas: Super Specialist Dropdown -->
+      <div class="space-y-1.5">
+        <label class="text-xs font-mono text-cyan-300 font-bold">2. Super Specialist (50 per Category):</label>
+        <select id="modalAiPersonaSelect" class="godx-input w-full px-3 py-2 text-xs cursor-pointer" onchange="onModalPersonaChange()"></select>
+      </div>
+
+      <!-- Custom Directive Textarea -->
+      <div id="modalCustomPersonaWrapper" class="hidden space-y-1.5">
+        <label class="text-xs font-mono text-cyan-400">Custom System Directive:</label>
+        <textarea id="modalCustomPersonaPrompt" rows="3" placeholder="Define exact instructions..." class="godx-input w-full p-2.5 text-xs font-mono resize-none leading-relaxed custom-scrollbar" oninput="saveAiConfigFromModal()"></textarea>
+      </div>
+
+      <div class="pt-2 flex gap-3">
+        <button onclick="checkProviderQuota()" class="flex-1 py-2 rounded-xl bg-surface-900 hover:bg-surface-850 text-xs font-bold text-cyan-400 border border-white/10 cursor-pointer">Quota Telemetry</button>
+        <button onclick="closeAiConfigModal()" class="flex-1 py-2 rounded-xl btn-gradient text-xs font-bold text-black cursor-pointer">Save &amp; Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- FLOATING MODAL: AUTONOMOUS SCHEDULED TASKS                                -->
+  <!-- ========================================================================= -->
+  <div id="aiScheduledModal" style="display: none;" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 opacity-0 transition-opacity duration-200">
+    <div class="glass-panel max-w-lg w-[94vw] sm:w-full p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-purple-500/30 shadow-2xl relative transform scale-95 transition-transform duration-200 space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 class="font-heading font-bold text-base text-white flex items-center gap-2">
+          <i data-lucide="calendar-clock" class="w-4 h-4 text-purple-400"></i> Autonomous Scheduled Tasks
+        </h3>
+        <button onclick="closeScheduledTasksModal()" class="p-1 rounded-lg text-zinc-400 hover:text-white cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <!-- New Task Form -->
+      <form id="newScheduledTaskForm" onsubmit="handleCreateScheduledTask(event)" class="p-3.5 bg-surface-900/80 border border-purple-500/20 rounded-2xl space-y-3">
+        <div class="text-xs font-bold text-purple-300 uppercase tracking-wider flex items-center gap-1.5">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Register Scheduled Task
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="schedTaskName" placeholder="Task Name (e.g. Audit VFS)" required class="godx-input px-3 py-1.5 text-xs font-sans" />
+          <select id="schedTaskInterval" class="godx-input px-3 py-1.5 text-xs font-mono cursor-pointer">
+            <option value="60">Every 1 Minute</option>
+            <option value="300" selected>Every 5 Minutes</option>
+            <option value="900">Every 15 Minutes</option>
+            <option value="1800">Every 30 Minutes</option>
+            <option value="3600">Every 1 Hour</option>
+          </select>
+        </div>
+        <textarea id="schedTaskPrompt" rows="2" placeholder="Autonomous Directive Prompt (e.g. Inspect index.html and verify layout tokens)..." required class="godx-input w-full p-2 text-xs font-mono resize-none custom-scrollbar"></textarea>
+        <button type="submit" class="w-full py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-black text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2">
+          <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i> Register Scheduled Task
+        </button>
+      </form>
+
+      <!-- Task List -->
+      <div class="space-y-2">
+        <div class="text-xs font-mono text-zinc-400 flex items-center justify-between">
+          <span>Active Schedules</span>
+          <span id="schedTasksStatusBadge" class="text-[10px] text-purple-300 font-bold">0 Active</span>
+        </div>
+        <div id="schedTasksList" class="max-h-48 overflow-y-auto space-y-2 pr-1 custom-scrollbar"></div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button onclick="closeScheduledTasksModal()" class="px-4 py-2 rounded-xl bg-surface-900 hover:bg-surface-850 text-xs font-bold text-white border border-white/10 cursor-pointer">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECURITY LOCK MODAL (15-Minute Inactivity Protection) -->
+  <div id="lockModal" style="display: none;" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-2xl flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+    <div class="glass-panel max-w-md w-[94vw] sm:w-full p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-cyan-500/30 shadow-[0_0_60px_rgba(0,242,254,0.18)] flex flex-col items-center text-center relative">
+      <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-5 shadow-[0_0_25px_rgba(0,242,254,0.35)]">
+        <i data-lucide="shield-alert" class="w-8 h-8"></i>
+      </div>
+      <h3 class="font-heading font-extrabold text-xl text-white tracking-tight">Security Perimeter Locked</h3>
+      <p class="text-xs text-zinc-400 font-sans mt-2 max-w-xs leading-relaxed">
+        Workspace locked due to 15-minute inactivity timeout. Re-enter your administrator credentials to resume.
+      </p>
+
+      <form onsubmit="unlockSession(event)" class="w-full mt-6 space-y-4">
+        <div class="relative">
+          <input
+            type="password"
+            id="lockPasswordInput"
+            placeholder="Enter Administrator Password..."
+            class="godx-input w-full px-4 py-3 pl-10 text-sm font-mono text-center tracking-wider"
+            autocomplete="current-password"
+            required
+          />
+          <i data-lucide="key" class="w-4 h-4 text-zinc-500 absolute left-3.5 top-3.5"></i>
+        </div>
+
+        <div id="lockErrorMessage" class="hidden text-xs text-rose-400 font-mono py-1"></div>
+
+        <div class="flex flex-col gap-2.5 pt-2">
+          <button
+            type="submit"
+            id="lockUnlockBtn"
+            class="w-full py-3 rounded-xl btn-gradient text-xs font-bold text-black flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-cyan-500/20"
+          >
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>Unlock Workspace</span>
+          </button>
+          
+          <button
+            type="button"
+            onclick="handleLogout()"
+            class="w-full py-2.5 rounded-xl bg-surface-900 hover:bg-surface-850 text-xs font-mono text-zinc-400 hover:text-rose-400 border border-white/5 transition-colors cursor-pointer"
+          >
+            End Session &amp; Sign Out
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (⌘K) -->
+  <div id="cmdModal" style="display: none;" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-start justify-center pt-24 p-4 opacity-0 transition-opacity duration-200">
+    <div class="bg-surface-900/90 backdrop-blur-2xl max-w-xl w-[94vw] sm:w-full p-2 rounded-2xl border border-white/10 shadow-2xl transform scale-95 transition-transform duration-200">
+      <div class="flex items-center gap-3 p-3 border-b border-white/5">
+        <i data-lucide="search" class="w-4 h-4 text-cyan-400"></i>
+        <input type="text" id="cmdSearchInput" oninput="handleCmdSearch(event)" placeholder="Jump to tab, execute commands, or open files..." class="bg-transparent flex-1 text-sm text-white outline-none font-sans" />
+        <kbd class="px-2 py-0.5 text-[10px] bg-surface-800 border border-white/10 rounded text-zinc-400 font-mono">ESC</kbd>
+      </div>
+      <div id="cmdResults" class="py-2 max-h-64 overflow-y-auto custom-scrollbar"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-3 p-4 rounded-2xl glass-panel border border-cyan-500/30 text-white shadow-2xl">
+    <div class="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 border border-cyan-500/20"><i data-lucide="check" class="w-4 h-4"></i></div>
+    <div><h4 id="toastTitle" class="text-sm font-bold text-white">Notice</h4><p id="toastMsg" class="text-xs text-zinc-300"></p></div>
+  </div>
+
+  <!-- Source Modal -->
+  <div id="sourceModal" style="display: none;" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 opacity-0 transition-opacity duration-200">
+    <div class="glass-panel max-w-4xl w-[94vw] sm:w-full p-4 sm:p-6 rounded-2xl sm:rounded-3xl relative flex flex-col max-h-[85vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 class="font-heading font-bold text-base text-white">Source Inspector</h3>
+        <button onclick="document.getElementById('sourceModal').style.display='none'" class="p-1.5 text-zinc-400 hover:text-white cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="flex-1 overflow-y-auto bg-surface-950 p-4 rounded-xl my-3 border border-white/5 custom-scrollbar"><pre><code id="sourceCodeBlock" class="font-mono text-xs text-zinc-300 whitespace-pre-wrap custom-scrollbar">Loading...</code></pre></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- FLOATING MODAL: 100% FREE SOVEREIGN VOICE INTERACTION MODE                -->
+  <!-- ========================================================================= -->
+  <div id="aiVoiceModal" style="display: none;" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4 opacity-0 transition-opacity duration-200">
+    <div class="glass-panel max-w-xl w-[94vw] sm:w-full p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-cyan-500/30 shadow-[0_0_50px_rgba(0,242,254,0.15)] relative transform scale-95 transition-transform duration-200 flex flex-col items-center text-center space-y-6 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      
+      <!-- Top Bar Controls -->
+      <div class="w-full flex items-center justify-between pb-3 border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+          <h3 class="font-heading font-extrabold text-sm sm:text-base text-white tracking-wide">Sovereign Voice Studio</h3>
+          <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-300 font-mono font-bold border border-emerald-500/30">100% Free</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="voiceContinuousToggleBtn" onclick="toggleContinuousMode()" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs font-mono font-bold cursor-pointer transition-colors" title="Toggle automatic hands-free conversation loop">
+            Hands-Free Loop: ON
+          </button>
+          <button onclick="closeVoiceInteractionMode()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white cursor-pointer transition-colors">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Audio Orb Visualizer Canvas -->
+      <div class="relative w-56 h-56 flex items-center justify-center">
+        <canvas id="voiceCanvas" width="224" height="224" class="w-full h-full"></canvas>
+      </div>
+
+      <!-- Dynamic Voice Status & HUD -->
+      <div class="flex flex-col items-center space-y-2">
+        <div id="voiceStateBadge" class="px-3.5 py-1 rounded-full text-xs font-mono font-bold flex items-center gap-1.5 shadow-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span> Listening
+        </div>
+        <p id="voiceStateLabel" class="text-xs text-zinc-400 font-mono">Speak naturally into your microphone...</p>
+        <button id="btnVoiceInterrupt" onclick="window.triggerBargeInInterruption && window.triggerBargeInInterruption('Tap Button')" class="hidden px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30 transition-all cursor-pointer shadow-lg animate-pulse items-center gap-1.5">
+          <i data-lucide="hand" class="w-3.5 h-3.5"></i> Tap to Interrupt AI
+        </button>
+        <button id="voiceRetryMicBtn" onclick="window.retryMicrophoneAccess && window.retryMicrophoneAccess()" class="hidden px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30 transition-all cursor-pointer shadow-lg animate-pulse flex items-center gap-2">
+          <i data-lucide="mic" class="w-3.5 h-3.5"></i> Allow Microphone &amp; Retry
+        </button>
+      </div>
+
+      <!-- Live Transcript Cards -->
+      <div class="w-full space-y-3">
+        <!-- Speculative In-Flight Stream Telemetry -->
+        <div id="voiceSpeculativeStream" class="min-h-[20px] flex items-center justify-center transition-all"></div>
+
+        <!-- User Live Transcript -->
+        <div class="p-3.5 bg-surface-900/90 border border-white/10 rounded-2xl text-left shadow-lg">
+          <div class="text-[10px] uppercase tracking-wider font-mono text-cyan-400 font-bold mb-1 flex items-center gap-1.5">
+            <i data-lucide="mic" class="w-3 h-3"></i> You said:
+          </div>
+          <div id="voiceUserTranscript" class="text-sm text-white font-sans min-h-[24px]">Listening for your voice...</div>
+        </div>
+
+        <!-- AI Voice Output Preview -->
+        <div class="p-3.5 bg-surface-950/90 border border-cyan-500/20 rounded-2xl text-left shadow-lg">
+          <div class="text-[10px] uppercase tracking-wider font-mono text-emerald-400 font-bold mb-1 flex items-center gap-1.5">
+            <i data-lucide="volume-2" class="w-3 h-3"></i> AI Answer:
+          </div>
+          <div id="voiceAiResponse" class="text-xs text-zinc-300 font-sans leading-relaxed min-h-[24px]">Ready.</div>
+        </div>
+      </div>
+
+      <!-- Bottom Voice Controls -->
+      <div class="w-full pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10 text-xs font-mono">
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <i data-lucide="audio-lines" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+          <select id="voiceSelectDropdown" class="godx-input w-full sm:w-60 px-2.5 py-1.5 text-[11px] cursor-pointer" onchange="onVoiceDropdownChange(this.value)">
+            <option value="">Default Neural Voice</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="stopVoiceSpeaking()" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-rose-500/20 hover:text-rose-300 text-zinc-400 text-xs cursor-pointer border border-white/10 transition-colors">
+            Interrupt / Stop
+          </button>
+          <button onclick="closeVoiceInteractionMode()" class="px-4 py-1.5 rounded-xl btn-gradient text-xs font-bold text-black cursor-pointer shadow-lg">
+            Done
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- FLOATING MODAL: CALENDAR EVENT CREATE / EDIT (Google Calendar Replica)     -->
+  <!-- ========================================================================= -->
+  <div id="calendarEventModal" style="display: none;" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 opacity-0 transition-opacity duration-200">
+    <div class="glass-panel max-w-lg w-[94vw] sm:w-full p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-cyan-500/30 shadow-2xl relative transform scale-95 transition-transform duration-200 space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 id="calModalHeaderTitle" class="font-heading font-bold text-base text-white flex items-center gap-2">
+          <i data-lucide="calendar-plus" class="w-4 h-4 text-cyan-400"></i> Create New Event
+        </h3>
+        <button onclick="LuminaCalendar.closeEventModal()" class="p-1 rounded-lg text-zinc-400 hover:text-white cursor-pointer" aria-label="Close Modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Title Input -->
+      <div class="space-y-1">
+        <label for="calEventTitleInput" class="text-xs font-mono text-zinc-400">Event Title</label>
+        <input type="text" id="calEventTitleInput" placeholder="Add title (e.g. Architecture Review, Deep Work)" class="godx-input w-full px-3 py-2 text-sm font-semibold" />
+      </div>
+
+      <!-- Date & Time Range -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-1">
+          <label for="calEventStartInput" class="text-xs font-mono text-zinc-400">Start Time</label>
+          <input type="datetime-local" id="calEventStartInput" class="godx-input w-full px-3 py-2 text-xs font-mono" />
+        </div>
+        <div class="space-y-1">
+          <label for="calEventEndInput" class="text-xs font-mono text-zinc-400">End Time</label>
+          <input type="datetime-local" id="calEventEndInput" class="godx-input w-full px-3 py-2 text-xs font-mono" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between py-1">
+        <label class="flex items-center gap-2 text-xs font-mono text-zinc-300 cursor-pointer">
+          <input type="checkbox" id="calEventAllDayCheck" class="w-4 h-4 accent-cyan-400 rounded" />
+          <span>All Day Event</span>
+        </label>
+        <label class="flex items-center gap-2 text-xs font-mono text-cyan-300 cursor-pointer">
+          <input type="checkbox" id="calEventAutonomousCheck" class="w-4 h-4 accent-cyan-400 rounded" />
+          <span>AI Autonomous Routine</span>
+        </label>
+      </div>
+
+      <!-- Category & Color -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-1">
+          <label for="calEventCategorySelect" class="text-xs font-mono text-zinc-400">Calendar Category</label>
+          <select id="calEventCategorySelect" class="godx-input w-full px-3 py-2 text-xs font-mono cursor-pointer">
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="focus">Focus &amp; Deep Work</option>
+            <option value="ai_autonomous">AI Autonomous Tasks</option>
+            <option value="health">Health &amp; Meals</option>
+            <option value="blackout">Blackout / Rest</option>
+          </select>
+        </div>
+        <div class="space-y-1">
+          <label for="calEventColorSelect" class="text-xs font-mono text-zinc-400">Event Color (Google Palette)</label>
+          <select id="calEventColorSelect" class="godx-input w-full px-3 py-2 text-xs font-mono cursor-pointer">
+            <option value="#039be5">Peacock (Cyan)</option>
+            <option value="#3f51b5">Blueberry (Blue)</option>
+            <option value="#0b8043">Basil (Green)</option>
+            <option value="#33b679">Sage (Teal)</option>
+            <option value="#f6bf26">Banana (Yellow)</option>
+            <option value="#f4511e">Tangerine (Orange)</option>
+            <option value="#e67c73">Flamingo (Rose)</option>
+            <option value="#d50000">Tomato (Red)</option>
+            <option value="#8e24aa">Grape (Purple)</option>
+            <option value="#7986cb">Lavender (Violet)</option>
+            <option value="#616161">Graphite (Zinc)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Recurrence -->
+      <div class="space-y-1">
+        <label for="calEventRecurrenceSelect" class="text-xs font-mono text-zinc-400">Recurrence</label>
+        <select id="calEventRecurrenceSelect" class="godx-input w-full px-3 py-2 text-xs font-mono cursor-pointer">
+          <option value="NONE">Does not repeat</option>
+          <option value="DAILY">Daily</option>
+          <option value="WEEKLY">Weekly</option>
+          <option value="MONTHLY">Monthly</option>
+          <option value="YEARLY">Yearly</option>
+        </select>
+      </div>
+
+      <!-- Location / Meet Link -->
+      <div class="space-y-1">
+        <label for="calEventLocationInput" class="text-xs font-mono text-zinc-400">Location or Conference Link</label>
+        <input type="text" id="calEventLocationInput" placeholder="e.g. Google Meet, Conference Room A, Home" class="godx-input w-full px-3 py-2 text-xs font-mono" />
+      </div>
+
+      <!-- Description Notes -->
+      <div class="space-y-1">
+        <label for="calEventDescInput" class="text-xs font-mono text-zinc-400">Description &amp; Agenda</label>
+        <textarea id="calEventDescInput" rows="3" placeholder="Add description, agenda items, or autonomous objectives..." class="godx-input w-full px-3 py-2 text-xs font-mono resize-none"></textarea>
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="flex items-center justify-between pt-3 border-t border-white/10">
+        <button id="calBtnDeleteEvent" onclick="LuminaCalendar.deleteEvent()" class="px-3.5 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 text-xs font-mono cursor-pointer transition-colors hidden">
+          Delete
+        </button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button onclick="LuminaCalendar.closeEventModal()" class="px-4 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-mono cursor-pointer transition-colors">
+            Cancel
+          </button>
+          <button onclick="LuminaCalendar.saveEventFromModal()" class="px-5 py-1.5 rounded-xl btn-gradient text-black font-bold text-xs font-mono cursor-pointer shadow-lg">
+            Save Event
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- FLOATING MODAL: GOOGLE CALENDAR ACCOUNT SYNC                               -->
+  <!-- ========================================================================= -->
+  <div id="calendarSyncModal" style="display: none;" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 opacity-0 transition-opacity duration-200">
+    <div class="glass-panel max-w-md w-[94vw] sm:w-full p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-cyan-500/30 shadow-2xl relative transform scale-95 transition-transform duration-200 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 class="font-heading font-bold text-base text-white flex items-center gap-2">
+          <i data-lucide="cloud-cog" class="w-4 h-4 text-cyan-400"></i> Google Calendar Two-Way Sync
+        </h3>
+        <button onclick="LuminaCalendar.closeSyncModal()" class="p-1 rounded-lg text-zinc-400 hover:text-white cursor-pointer" aria-label="Close Sync Settings">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs font-mono text-zinc-300">
+        <!-- Backend Status Card -->
+        <div class="p-3 bg-surface-900/90 rounded-xl border border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-zinc-400 font-bold uppercase tracking-wider">Sync Status</span>
+            <span id="calSyncModalStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 font-mono">Vercel Managed</span>
+          </div>
+          <div id="calSyncModalStatusText" class="text-xs text-zinc-300 font-sans">
+            Checking backend OAuth configuration...
+          </div>
+        </div>
+
+        <!-- Google One-Click OAuth Sync -->
+        <div class="space-y-2 pt-1">
+          <button onclick="LuminaCalendar.connectGoogleAccount()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-zinc-100 text-black font-heading font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg transition-all hover:scale-101">
+            <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+            <span id="btnConnectGoogleText">Sync with Google Calendar</span>
+          </button>
+          
+          <button onclick="LuminaCalendar.syncGoogleCalendar(true)" class="w-full py-2 px-4 rounded-xl bg-surface-900 hover:bg-surface-850 text-cyan-300 border border-cyan-500/30 font-mono text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Trigger Immediate Sync
+          </button>
+        </div>
+
+        <!-- Universal Sovereign iCalendar -->
+        <div class="pt-2 border-t border-white/5 space-y-2">
+          <span class="text-[10px] text-zinc-400 uppercase tracking-wider block font-bold">Universal Sovereign iCal (.ics)</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="LuminaCalendar.exportToIcs()" class="py-2 px-3 rounded-xl bg-surface-850 hover:bg-surface-800 text-zinc-200 border border-white/10 text-xs font-mono flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-cyan-400"></i> Export .ics
+            </button>
+            <label class="py-2 px-3 rounded-xl bg-surface-850 hover:bg-surface-800 text-zinc-200 border border-white/10 text-xs font-mono flex items-center justify-center gap-1.5 cursor-pointer transition-colors text-center">
+              <i data-lucide="upload" class="w-3.5 h-3.5 text-indigo-400"></i> Import .ics
+              <input type="file" id="calIcsFileInput" accept=".ics,text/calendar" class="hidden" onchange="const f = this.files[0]; if (f) { const r = new FileReader(); r.onload = e => LuminaCalendar.importFromIcs(e.target.result); r.readAsText(f); }" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end pt-2 border-t border-white/10">
+        <button onclick="LuminaCalendar.closeSyncModal()" class="px-5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-heading font-semibold text-xs cursor-pointer transition-colors">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- FLOATING MODAL: ADD NEW SMART DEVICE                                      -->
+  <!-- ========================================================================= -->
+  <div id="addSmartDeviceModal" style="display: none;" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 opacity-0 transition-opacity duration-200">
+    <div class="glass-panel max-w-lg w-[94vw] sm:w-full p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-cyan-500/30 shadow-2xl relative flex flex-col space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 flex items-center justify-center font-bold">
+            <i data-lucide="plus" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold text-base text-white">Add Smart Device</h3>
+            <p class="text-xs text-zinc-400">Register a new appliance to your S-H sovereign ecosystem.</p>
+          </div>
+        </div>
+        <button onclick="LuminaAlexa.closeAddDeviceModal()" class="p-1 rounded-lg text-zinc-400 hover:text-white cursor-pointer" aria-label="Close Modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="newDeviceName" class="text-xs font-mono text-zinc-400 block mb-1">Device Friendly Name</label>
+          <input type="text" id="newDeviceName" placeholder="e.g., Kitchen Smart Bulb, Hallway Fan, Balcony Plug" class="godx-input w-full px-3 py-2 text-xs font-mono" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="newDeviceType" class="text-xs font-mono text-zinc-400 block mb-1">Device Type</label>
+            <select id="newDeviceType" class="godx-input w-full px-3 py-2 text-xs font-mono">
+              <option value="light">Smart Light / Bulb</option>
+              <option value="plug" selected>Smart Plug / Socket</option>
+              <option value="switch">Wall Switch</option>
+              <option value="ac">Air Conditioner</option>
+              <option value="tv">Smart TV / Display</option>
+              <option value="vacuum">Robot Vacuum</option>
+              <option value="fan">Ceiling Fan</option>
+              <option value="router">Wi-Fi Router</option>
+            </select>
+          </div>
+          <div>
+            <label for="newDeviceCategory" class="text-xs font-mono text-zinc-400 block mb-1">Category</label>
+            <select id="newDeviceCategory" class="godx-input w-full px-3 py-2 text-xs font-mono">
+              <option value="Power & Network" selected>Power &amp; Network</option>
+              <option value="TV & Media">TV &amp; Media</option>
+              <option value="Climate">Climate</option>
+              <option value="Cleaning">Cleaning</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="newDeviceRoom" class="text-xs font-mono text-zinc-400 block mb-1">Room / Zone</label>
+          <input type="text" id="newDeviceRoom" placeholder="e.g., Living Room, Bedroom, Kitchen, Office" class="godx-input w-full px-3 py-2 text-xs font-mono" />
+        </div>
+      </div>
+
+      <div class="pt-2 flex items-center justify-between border-t border-white/10">
+        <button onclick="LuminaAlexa.closeAddDeviceModal()" class="px-4 py-2 rounded-xl bg-surface-900 hover:bg-surface-850 text-xs font-mono text-zinc-400 cursor-pointer">
+          Cancel
+        </button>
+        <button onclick="LuminaAlexa.addNewDeviceFromModal()" class="px-5 py-2 rounded-xl btn-gradient text-black font-bold text-xs font-mono cursor-pointer shadow-lg shadow-cyan-500/20">
+          Save Device
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- FLOATING MODAL: ALEXA INTEGRATION & REGIONAL SETTINGS                     -->
+  <!-- ========================================================================= -->
+  <div   <div id="alexaSettingsModal" style="display: none;" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 opacity-0 transition-opacity duration-200">
+    <div class="glass-panel max-w-xl w-[94vw] sm:w-full p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-cyan-500/30 shadow-2xl relative flex flex-col space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 flex items-center justify-center font-bold">
+            <i data-lucide="sliders" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold text-base text-white">Connect Alexa &amp; Smart Devices</h3>
+            <p class="text-xs text-zinc-400">100% Free Forever • Zero Subscriptions • AES-256-GCM Encrypted</p>
+          </div>
+        </div>
+        <button onclick="LuminaAlexa.closeSettingsModal()" class="p-1 rounded-lg text-zinc-400 hover:text-white cursor-pointer" aria-label="Close Settings">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-xs font-mono">
+        <div>
+          <label for="alexaRegionSelect" class="text-zinc-400 block mb-1">Amazon Alexa Region</label>
+          <select id="alexaRegionSelect" class="godx-input w-full px-3 py-2 text-xs font-mono rounded-xl bg-[#0b101c] border border-white/10">
+            <option value="in" selected>India (alexa.amazon.in) — Recommended</option>
+            <option value="us">United States (alexa.amazon.com)</option>
+            <option value="uk">United Kingdom (alexa.amazon.co.uk)</option>
+            <option value="eu">Europe (alexa.amazon.de)</option>
+          </select>
+        </div>
+
+        <!-- Connection Option 1: Direct Amazon India Link -->
+        <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white text-xs flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              Method 1: Direct Amazon India Session Link (Recommended)
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] bg-cyan-500/20 text-cyan-300 font-bold">Controls All 7 Devices</span>
+          </div>
+          <p class="text-[11px] text-zinc-400 leading-relaxed font-sans">
+            Connects S-H directly to your Amazon India Alexa account (<code class="text-cyan-300">alexa.amazon.in</code>) to silently command all your Works with Alexa appliances with zero delay.
+          </p>
+
+          <div class="space-y-2 pt-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-zinc-400">Amazon Session Cookie:</span>
+              <button onclick="LuminaAlexa.copyBookmarklet()" class="text-cyan-400 hover:text-cyan-300 text-[10px] underline cursor-pointer flex items-center gap-1">
+                <i data-lucide="copy" class="w-3 h-3"></i> Copy 1-Click Browser Helper
+              </button>
+            </div>
+            <textarea id="alexaCookieInput" rows="3" placeholder="Paste session cookie from alexa.amazon.in (e.g. session-id=...; ubid-acbin=...; csrf=...)" class="godx-input w-full p-2.5 text-[11px] font-mono rounded-xl bg-[#080d16] border border-white/10 custom-scrollbar"></textarea>
+            
+            <div class="flex items-center gap-2">
+              <input type="text" id="alexaCsrfInput" placeholder="CSRF Token (optional if in cookie)" class="godx-input w-full px-3 py-1.5 text-xs font-mono rounded-xl bg-[#080d16] border border-white/10" />
+              <button onclick="LuminaAlexa.testConnection()" class="px-3.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 font-bold text-xs shrink-0 cursor-pointer transition-all">
+                Test Connection
+              </button>
+            </div>
+            <div id="alexaTestStatus" class="pt-0.5"></div>
+          </div>
+        </div>
+
+        <!-- Connection Option 2: Samsung SmartThings PAT -->
+        <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white text-xs flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Method 2: Samsung SmartThings Token (For Samsung TVs)
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] bg-emerald-500/20 text-emerald-300 font-bold">100% Free Forever</span>
+          </div>
+          <p class="text-[11px] text-zinc-400 leading-relaxed font-sans">
+            Directly control Samsung AU8000 43 TV and Subhadra's UHD TV without Amazon intermediary. Get free personal token at <a href="https://account.smartthings.com/tokens" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">account.smartthings.com/tokens</a>.
+          </p>
+          <input type="password" id="alexaSmartThingsInput" placeholder="Paste SmartThings Personal Access Token..." class="godx-input w-full px-3 py-2 text-xs font-mono rounded-xl bg-[#080d16] border border-white/10" />
+        </div>
+
+        <!-- Zero-Cost Guarantee -->
+        <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-300 flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 shrink-0 text-emerald-400"></i>
+          <span><strong>100% Free Forever</strong>: Zero monthly fees, zero subscriptions, zero paid third-party middleware.</span>
+        </div>
+      </div>
+
+      <div class="pt-2 flex items-center justify-between border-t border-white/10 shrink-0">
+        <button onclick="LuminaAlexa.closeSettingsModal()" class="px-4 py-2 rounded-xl bg-surface-900 hover:bg-surface-850 text-xs font-mono text-zinc-400 cursor-pointer">
+          Dismiss
+        </button>
+        <button onclick="LuminaAlexa.saveSettingsFromModal()" class="px-5 py-2 rounded-xl btn-gradient text-black font-bold text-xs font-mono cursor-pointer shadow-lg shadow-cyan-500/20">
+          Save &amp; Connect
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: openJev-verdict-2.0 NON-AUTOREGRESSIVE DECISION ENGINE & HUD       -->
+  <!-- ========================================================================= -->
+  <div id="jevInspectorModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md items-center justify-center p-3 sm:p-4">
+    <div class="glass-panel w-full max-w-2xl rounded-2xl border border-purple-500/30 bg-surface-950/95 p-4 sm:p-6 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-white/10 pb-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center font-bold text-xs">JEV</div>
+          <div>
+            <h3 class="font-heading font-bold text-sm text-white flex items-center gap-2">
+              openJev-verdict-2.0 <span class="px-1.5 py-0.5 rounded text-[9px] bg-purple-500/20 text-purple-300 font-mono border border-purple-500/30">151M Non-Autoregressive</span>
+            </h3>
+            <p class="text-[10px] text-zinc-400 font-mono">Calibrated dual-channel decision engine (77.10% acc, 0.0636 Brier, 1.44% ECE)</p>
+          </div>
+        </div>
+        <button onclick="closeJevInspectorModal()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer" title="Close Inspector">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Telemetry Content (Scrollable) -->
+      <div class="flex-1 overflow-y-auto py-3 space-y-3.5 custom-scrollbar text-xs font-mono">
+        <!-- Live Metrics Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="p-2.5 rounded-xl bg-surface-900 border border-white/5">
+            <span class="text-[10px] text-zinc-400 uppercase">Winning Route</span>
+            <div id="jevModalRoute" class="text-sm font-bold text-cyan-400 truncate mt-0.5">CONVERSATION</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surface-900 border border-white/5">
+            <span class="text-[10px] text-zinc-400 uppercase">Confidence</span>
+            <div id="jevModalConfidence" class="text-sm font-bold text-purple-300 mt-0.5">98%</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surface-900 border border-white/5">
+            <span class="text-[10px] text-zinc-400 uppercase">Latency</span>
+            <div id="jevModalLatency" class="text-sm font-bold text-emerald-400 mt-0.5">&lt;1ms</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surface-900 border border-white/5">
+            <span class="text-[10px] text-zinc-400 uppercase">Guardrail</span>
+            <div id="jevModalGuardrail" class="text-xs font-bold text-emerald-400 mt-0.5">🛡️ PASS</div>
+          </div>
+        </div>
+
+        <!-- Semantic Vector Tensor Scoring Distribution -->
+        <div class="p-3 rounded-xl bg-surface-900/80 border border-white/5 space-y-2">
+          <div class="flex justify-between items-center text-[11px] text-zinc-300 font-bold border-b border-white/5 pb-1">
+            <span>50+ Domain Semantic Vector Tensor</span>
+            <span class="text-[9px] text-cyan-400 font-normal">Ranked Weights</span>
+          </div>
+          <div id="jevTensorBars" class="space-y-2 pt-1"></div>
+        </div>
+
+        <!-- Dynamic Tool Execution DAG -->
+        <div class="p-3 rounded-xl bg-surface-900/80 border border-white/5 space-y-2">
+          <div class="text-[11px] text-zinc-300 font-bold border-b border-white/5 pb-1 flex items-center justify-between">
+            <span>Execution Directed Acyclic Graph (DAG)</span>
+            <span class="text-[9px] text-purple-300 font-normal">Topological Order</span>
+          </div>
+          <div id="jevDagList" class="space-y-1.5 pt-1"></div>
+        </div>
+
+        <!-- Interactive Jev Ask Sandbox Playground -->
+        <div class="p-3 rounded-xl bg-surface-900/90 border border-purple-500/20 space-y-2">
+          <div class="text-[11px] text-purple-300 font-bold flex items-center gap-1.5">
+            <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Interactive Jev Decision Playground
+          </div>
+          <div class="flex gap-2">
+            <input type="text" id="jevInteractiveInput" placeholder="Test any prompt or shell command (e.g. 'rm -rf /' or 'build react app')..." class="godx-input flex-1 px-3 py-1.5 rounded-lg text-xs bg-surface-950 border border-white/10 text-white font-mono" onkeydown="if(event.key==='Enter') LuminaJev.runInteractiveTest()" />
+            <button onclick="LuminaJev.runInteractiveTest()" class="px-3 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 font-bold text-xs border border-purple-500/30 cursor-pointer transition-colors">Judge</button>
+          </div>
+          <div id="jevInteractiveResult"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="pt-3 border-t border-white/10 flex justify-end shrink-0">
+        <button onclick="closeJevInspectorModal()" class="px-4 py-1.5 rounded-xl bg-surface-900 hover:bg-surface-850 text-xs font-semibold text-zinc-300 border border-white/10 cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODULAR JAVASCRIPT LOGIC ENGINE                                            -->
+  <!-- ========================================================================= -->
+  <script src="./modules/state.js?v=15.0.0"></script>
+  <script src="./modules/sidebar.js?v=15.0.0"></script>
+  <script src="./modules/calendar.js?v=15.0.0"></script>
+  <script src="./modules/calendar-sync.js?v=15.0.0"></script>
+  <script src="./modules/ai-simulation.js?v=15.0.0"></script>
+  <script src="./modules/ai-tasks-sessions.js?v=15.0.0"></script>
+  <script src="./modules/ai-chat-ui.js?v=15.0.0"></script>
+  <script src="./modules/jev-client.js?v=15.0.0"></script>
+  <script src="./modules/ai-studio.js?v=15.0.0"></script>
+  <script src="./modules/codespace.js?v=15.0.0"></script>
+  <script src="./modules/voice-studio.js?v=15.0.0"></script>
+  <script src="./modules/terminal.js?v=15.0.0"></script>
+  <script src="./modules/notes.js?v=15.0.0"></script>
+  <script src="./modules/telemetry-theme.js?v=15.0.0"></script>
+  <script src="./modules/adblock.js?v=15.0.0"></script>
+  <script src="./modules/smart-lock.js?v=15.0.0"></script>
+  <script src="./modules/alexa-devices.js?v=15.1.0"></script>
+  <script src="./modules/system.js?v=15.0.0"></script>
+  <script src="./modules/admin-access.js?v=15.0.0"></script>
+  <script src="./modules/overview.js?v=15.0.0"></script>
+  <script src="./modules/cloud-computer.js?v=15.0.0"></script>
+  <script src="./modules/dashboard.js?v=15.0.0"></script>
+  <script src="./modules/cloud-sync.js?v=15.0.0"></script>
+</body>
+</html>
