@@ -1021,7 +1021,7 @@
                   <tr><th scope="row">Cookie Flags</th><td>__Host-lv_session; HttpOnly; Secure; SameSite=Lax</td></tr>
                   <tr><th scope="row">Data Isolation</th><td>Per-user keyspaces (lv:ws:&lt;userId&gt;:*)</td></tr>
                   <tr><th scope="row">CSRF Defense</th><td>Origin / Sec-Fetch-Site + X-CSRF-Token</td></tr>
-                  <tr><th scope="row">File Vault</th><td>OPFS/IndexedDB local + S3/R2 SigV4 presigned cloud</td></tr>
+                  <tr><th scope="row">File Vault</th><td>IndexedDB local + S3/R2 SigV4 presigned cloud</td></tr>
                   <tr><th scope="row">Rate Limits</th><td>5 fails / 15m user+IP, 20 / 15m IP</td></tr>
                 </tbody>
               </table>
@@ -1078,7 +1078,7 @@ STORAGE_S3_ACCESS_KEY_ID=&lt;your-key-id&gt;
 STORAGE_S3_SECRET_ACCESS_KEY=&lt;your-secret&gt;
 STORAGE_QUOTA_GB=30</pre>
       <p style="font-size:0.82rem;color:var(--text-muted);">
-        Until then, the File Vault runs on real browser OPFS / IndexedDB storage on this device (quota shown live from <code>navigator.storage.estimate()</code>).
+        Until then, the File Vault runs on real browser IndexedDB storage on this device (quota shown live from <code>navigator.storage.estimate()</code>).
       </p>
     </div>
     <div class="dialog-foot">
@@ -1977,7 +1977,7 @@ STORAGE_QUOTA_GB=30</pre>
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
 
-      // ================= FILE VAULT (Hybrid S3/R2 Cloud + Local OPFS/IDB) =================
+      // ================= FILE VAULT (Hybrid S3/R2 Cloud + Local IndexedDB) =================
       function openIdb() {
         return new Promise((resolve, reject) => {
           const req = indexedDB.open(IDB_NAME, 1);
