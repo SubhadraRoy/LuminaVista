@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — LuminaVista</title>
+  <meta name="description" content="Sign in to LuminaVista.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23ffffff'>L</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition {
+        navigation: auto;
+      }
+    }
+
+    :root {
+      --bg-void: #060607;
+      --bg-surface: #0e0e11;
+      --bg-input: #141418;
+      --bg-hover: #1c1c22;
+      --text-primary: #f5f5f7;
+      --text-secondary: #b4b4be;
+      --text-placeholder: #8f8f9c;
+      --border-hairline: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.34);
+      --error-fg: #fca5a5;
+      --error-bg: rgba(248, 113, 113, 0.1);
+      --error-border: rgba(248, 113, 113, 0.36);
+      --notice-fg: #e4e4eb;
+      --notice-bg: rgba(255, 255, 255, 0.06);
+      --notice-border: rgba(255, 255, 255, 0.24);
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: dark;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+      scrollbar-width: thin;
+    }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(900px 520px at 50% -12%, rgba(255, 255, 255, 0.06), transparent 68%),
+        linear-gradient(to bottom, #060607 0%, #09090b 100%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: #ffffff;
+      color: #060607;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.36);
+    }
+
+    :focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.22em;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 38px;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.02);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-strong);
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    /* Centered Auth Viewport (keeps inputs and Sign In above mobile keyboard) */
+    .auth-main {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(1.5rem, 8vh, 5rem) 1.25rem 3rem;
+    }
+
+    .auth-shell {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 2.25rem 2rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (max-width: 480px) {
+      .auth-shell {
+        padding: 1.75rem 1.25rem;
+      }
+
+      .brand-mark {
+        display: none;
+      }
+    }
+
+    .auth-head {
+      margin-bottom: 1.75rem;
+    }
+
+    .auth-head h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .auth-subtitle {
+      margin-top: 0.55rem;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      text-wrap: pretty;
+    }
+
+    /* Sign-In Form */
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .input-control {
+      width: 100%;
+      min-block-size: 46px;
+      padding: 0.7rem 0.9rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      caret-color: #ffffff;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .input-control::placeholder {
+      color: var(--text-placeholder);
+    }
+
+    .input-control:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .input-control:focus {
+      background: #18181d;
+      border-color: #ffffff;
+      outline: 2px solid rgba(255, 255, 255, 0.22);
+      outline-offset: 0;
+    }
+
+    .input-control[aria-invalid="true"] {
+      border-color: var(--error-border);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .input-control {
+      padding-inline-end: 3.1rem;
+    }
+
+    .toggle-password {
+      position: absolute;
+      inset-inline-end: 0.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 40px;
+      min-block-size: 40px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .toggle-password:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .toggle-password .icon-eye-off {
+      display: none;
+    }
+
+    .toggle-password[aria-pressed="true"] .icon-eye {
+      display: none;
+    }
+
+    .toggle-password[aria-pressed="true"] .icon-eye-off {
+      display: inline-block;
+    }
+
+    .field-error {
+      font-size: 0.8125rem;
+      color: var(--error-fg);
+      line-height: 1.4;
+    }
+
+    .form-status {
+      padding: 0.8rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      border: 1px solid var(--notice-border);
+      background: var(--notice-bg);
+      color: var(--notice-fg);
+    }
+
+    .form-status[data-tone="error"] {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+      color: var(--error-fg);
+    }
+
+    .btn-primary {
+      margin-top: 0.35rem;
+      width: 100%;
+      min-block-size: 46px;
+      padding: 0.75rem 1.25rem;
+      border: 1px solid #ffffff;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #060607;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      background: #e4e4e7;
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    /* Recovery & Auxiliary Area (below submit button for mobile keyboard clearance) */
+    .auth-aux {
+      margin-top: 1.35rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .recovery-details summary {
+      display: inline-block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+      list-style: none;
+    }
+
+    .recovery-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .recovery-details summary:hover {
+      color: var(--text-primary);
+    }
+
+    .recovery-body {
+      margin-top: 0.65rem;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      text-wrap: pretty;
+    }
+
+    .config-note {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .auth-footer {
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+      padding: 1.25rem 1.5rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a href="index.html" class="back-link">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5"></path>
+        <path d="M12 19l-7-7 7-7"></path>
+      </svg>
+      <span>Back to LuminaVista</span>
+    </a>
+    <span class="brand-mark">LuminaVista</span>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-shell" aria-labelledby="signInHeading">
+      <div class="auth-head">
+        <h1 id="signInHeading">Sign In</h1>
+        <p class="auth-subtitle">Enter your account email and password to access LuminaVista.</p>
+      </div>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="input-control"
+            autocomplete="username"
+            spellcheck="false"
+            enterkeyhint="next"
+            placeholder="you@example.com"
+            aria-describedby="emailError"
+            required
+          >
+          <p id="emailError" class="field-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="input-control"
+              autocomplete="current-password"
+              enterkeyhint="done"
+              placeholder="Enter your password"
+              aria-describedby="passwordError"
+              required
+            >
+            <button
+              type="button"
+              id="togglePassword"
+              class="toggle-password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                <line x1="2" y1="2" x2="22" y2="22"></line>
+              </svg>
+            </button>
+          </div>
+          <p id="passwordError" class="field-error" hidden></p>
+        </div>
+
+        <button type="submit" id="signInBtn" class="btn-primary">Sign In</button>
+
+        <div id="formStatus" class="form-status" role="status" aria-live="polite" hidden></div>
+      </form>
+
+      <div class="auth-aux">
+        <details class="recovery-details">
+          <summary>Forgot password?</summary>
+          <p class="recovery-body">
+            Password reset is unavailable until a live authentication provider is connected to this static site. Contact the site administrator to restore access.
+          </p>
+        </details>
+        <p class="config-note">AUTH_MODE: static preview — no credentials are transmitted or stored in the browser.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="auth-footer">
+    <span>LuminaVista</span>
+    <a href="exhibition.html">Science Exhibition</a>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('loginForm');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const emailError = document.getElementById('emailError');
+      const passwordError = document.getElementById('passwordError');
+      const formStatus = document.getElementById('formStatus');
+      const togglePasswordBtn = document.getElementById('togglePassword');
+
+      togglePasswordBtn.addEventListener('click', () => {
+        const isCurrentlyHidden = passwordInput.type === 'password';
+        passwordInput.type = isCurrentlyHidden ? 'text' : 'password';
+        togglePasswordBtn.setAttribute('aria-pressed', String(isCurrentlyHidden));
+        togglePasswordBtn.setAttribute(
+          'aria-label',
+          isCurrentlyHidden ? 'Hide password' : 'Show password'
+        );
+        passwordInput.focus({ preventScroll: true });
+      });
+
+      function setFieldError(input, errorEl, message) {
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          errorEl.textContent = message;
+          errorEl.hidden = false;
+        } else {
+          input.removeAttribute('aria-invalid');
+          errorEl.textContent = '';
+          errorEl.hidden = true;
+        }
+      }
+
+      function setStatus(message, tone = 'info') {
+        if (!message) {
+          formStatus.hidden = true;
+          formStatus.textContent = '';
+          formStatus.removeAttribute('data-tone');
+          return;
+        }
+        formStatus.dataset.tone = tone;
+        formStatus.textContent = message;
+        formStatus.hidden = false;
+      }
+
+      function validateEmail() {
+        const value = emailInput.value.trim();
+        if (!value) {
+          setFieldError(emailInput, emailError, 'Enter your email address.');
+          return false;
+        }
+        if (emailInput.validity.typeMismatch) {
+          setFieldError(emailInput, emailError, 'Enter a valid email address (for example, you@example.com).');
+          return false;
+        }
+        setFieldError(emailInput, emailError, '');
+        return true;
+      }
+
+      function validatePassword() {
+        if (!passwordInput.value) {
+          setFieldError(passwordInput, passwordError, 'Enter your password.');
+          return false;
+        }
+        setFieldError(passwordInput, passwordError, '');
+        return true;
+      }
+
+      emailInput.addEventListener('input', () => {
+        if (emailInput.getAttribute('aria-invalid') === 'true') validateEmail();
+        if (!formStatus.hidden) setStatus('');
+      });
+
+      passwordInput.addEventListener('input', () => {
+        if (passwordInput.getAttribute('aria-invalid') === 'true') validatePassword();
+        if (!formStatus.hidden) setStatus('');
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const emailOk = validateEmail();
+        const passwordOk = validatePassword();
+
+        if (!emailOk) {
+          setStatus('Check the highlighted field and try again.', 'error');
+          emailInput.focus();
+          return;
+        }
+
+        if (!passwordOk) {
+          setStatus('Check the highlighted field and try again.', 'error');
+          passwordInput.focus();
+          return;
+        }
+
+        setStatus(
+          'Authentication backend is not connected yet. Your credentials were not sent or saved. Connect an auth provider to complete sign-in.',
+          'info'
+        );
+      });
+    })();
+  </script>
+</body>
+</html>

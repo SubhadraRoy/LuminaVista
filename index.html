@@ -329,10 +329,23 @@
       position: relative;
       transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
       cursor: default;
+      touch-action: manipulation;
     }
 
     .hero-title:hover {
       filter: drop-shadow(0 0 45px rgba(255, 255, 255, 0.35));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-title.is-tapped {
+        animation: hero-tap-pulse 0.22s ease-out;
+      }
+    }
+
+    @keyframes hero-tap-pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.72; }
+      100% { opacity: 1; }
     }
 
     .hero-sub {
@@ -1148,6 +1161,43 @@
     }
 
     animate();
+
+    // -------------------------------------------------------------------------
+    // Secret 5-Click Login Portal Trigger on "GODx"
+    // -------------------------------------------------------------------------
+    if (heroTitle) {
+      const REQUIRED_TAPS = 5;
+      const TAP_WINDOW_MS = 2500;
+      let tapCount = 0;
+      let lastTapTime = 0;
+
+      heroTitle.addEventListener('click', () => {
+        const now = Date.now();
+        if (now - lastTapTime > TAP_WINDOW_MS) {
+          tapCount = 0;
+        }
+        lastTapTime = now;
+        tapCount += 1;
+
+        heroTitle.classList.remove('is-tapped');
+        void heroTitle.offsetWidth;
+        heroTitle.classList.add('is-tapped');
+
+        if (tapCount >= REQUIRED_TAPS) {
+          tapCount = 0;
+          window.location.href = 'login.html';
+        }
+      });
+
+      heroTitle.addEventListener('animationend', () => {
+        heroTitle.classList.remove('is-tapped');
+      });
+
+      window.addEventListener('pageshow', () => {
+        tapCount = 0;
+        lastTapTime = 0;
+      });
+    }
 
     // -------------------------------------------------------------------------
     // Responsive Viewport Resize

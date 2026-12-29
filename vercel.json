@@ -22,7 +22,8 @@
     { "source": "/exhibition", "destination": "/exhibition.html" },
     { "source": "/science-exhibition", "destination": "/exhibition.html" },
     { "source": "/scripts", "destination": "/exhibition.html" },
+    { "source": "/login", "destination": "/login.html" },
     { "source": "/", "destination": "/index.html" },
-    { "source": "/((?!exhibition|science-exhibition|scripts|index\\.html).*)", "destination": "/index.html" }
+    { "source": "/((?!exhibition|science-exhibition|scripts|login|index\\.html).*)", "destination": "/index.html" }
   ]
 }
