@@ -336,6 +336,60 @@
       transform: translateY(1px);
     }
 
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: progress;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      min-block-size: 44px;
+      padding: 0.65rem 1.25rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .session-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .session-panel[hidden],
+    .auth-form[hidden],
+    .auth-aux[hidden] {
+      display: none;
+    }
+
+    .session-user {
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--notice-border);
+      background: var(--notice-bg);
+      font-size: 0.9375rem;
+      color: var(--text-primary);
+    }
+
+    .session-user strong {
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
     /* Recovery & Auxiliary Area (below submit button for mobile keyboard clearance) */
     .auth-aux {
       margin-top: 1.35rem;
@@ -413,25 +467,27 @@
     <section class="auth-shell" aria-labelledby="signInHeading">
       <div class="auth-head">
         <h1 id="signInHeading">Sign In</h1>
-        <p class="auth-subtitle">Enter your account email and password to access LuminaVista.</p>
+        <p id="authSubtitle" class="auth-subtitle">Enter your username and password to access LuminaVista.</p>
       </div>
 
       <form id="loginForm" class="auth-form" novalidate>
         <div class="field">
-          <label for="email">Email address</label>
+          <label for="username">Username</label>
           <input
-            type="email"
-            id="email"
-            name="email"
+            type="text"
+            id="username"
+            name="username"
             class="input-control"
             autocomplete="username"
+            autocorrect="off"
+            autocapitalize="none"
             spellcheck="false"
             enterkeyhint="next"
-            placeholder="you@example.com"
-            aria-describedby="emailError"
+            placeholder="Enter your username"
+            aria-describedby="usernameError"
             required
           >
-          <p id="emailError" class="field-error" hidden></p>
+          <p id="usernameError" class="field-error" hidden></p>
         </div>
 
         <div class="field">
@@ -475,14 +531,20 @@
         <div id="formStatus" class="form-status" role="status" aria-live="polite" hidden></div>
       </form>
 
-      <div class="auth-aux">
+      <div id="sessionPanel" class="session-panel" hidden>
+        <p class="session-user">Signed in as <strong id="sessionUsername"></strong></p>
+        <a href="dashboard.html" class="btn-primary" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;">Open Dashboard</a>
+        <a href="index.html" class="btn-secondary">Return to LuminaVista</a>
+        <button type="button" id="signOutBtn" class="btn-secondary">Sign Out</button>
+      </div>
+
+      <div id="authAux" class="auth-aux">
         <details class="recovery-details">
           <summary>Forgot password?</summary>
           <p class="recovery-body">
-            Password reset is unavailable until a live authentication provider is connected to this static site. Contact the site administrator to restore access.
+            Credentials are managed by the site owner in Vercel environment settings. Contact the owner to update or reset access.
           </p>
         </details>
-        <p class="config-note">AUTH_MODE: static preview — no credentials are transmitted or stored in the browser.</p>
       </div>
     </section>
   </main>
@@ -494,12 +556,39 @@
   <script>
     (function () {
       const form = document.getElementById('loginForm');
-      const emailInput = document.getElementById('email');
+      const authSubtitle = document.getElementById('authSubtitle');
+      const signInHeading = document.getElementById('signInHeading');
+      const authAux = document.getElementById('authAux');
+      const sessionPanel = document.getElementById('sessionPanel');
+      const sessionUsername = document.getElementById('sessionUsername');
+      const signInBtn = document.getElementById('signInBtn');
+      const signOutBtn = document.getElementById('signOutBtn');
+      const usernameInput = document.getElementById('username');
       const passwordInput = document.getElementById('password');
-      const emailError = document.getElementById('emailError');
+      const usernameError = document.getElementById('usernameError');
       const passwordError = document.getElementById('passwordError');
       const formStatus = document.getElementById('formStatus');
       const togglePasswordBtn = document.getElementById('togglePassword');
+
+      function showSignedIn(username) {
+        signInHeading.textContent = 'Access Granted';
+        authSubtitle.textContent = 'Your session is active on LuminaVista.';
+        sessionUsername.textContent = username;
+        form.hidden = true;
+        authAux.hidden = true;
+        sessionPanel.hidden = false;
+      }
+
+      function showSignedOut() {
+        signInHeading.textContent = 'Sign In';
+        authSubtitle.textContent = 'Enter your username and password to access LuminaVista.';
+        sessionUsername.textContent = '';
+        sessionPanel.hidden = true;
+        form.hidden = false;
+        authAux.hidden = false;
+        passwordInput.value = '';
+        usernameInput.focus();
+      }
 
       togglePasswordBtn.addEventListener('click', () => {
         const isCurrentlyHidden = passwordInput.type === 'password';
@@ -536,17 +625,12 @@
         formStatus.hidden = false;
       }
 
-      function validateEmail() {
-        const value = emailInput.value.trim();
-        if (!value) {
-          setFieldError(emailInput, emailError, 'Enter your email address.');
+      function validateUsername() {
+        if (!usernameInput.value.trim()) {
+          setFieldError(usernameInput, usernameError, 'Enter your username.');
           return false;
         }
-        if (emailInput.validity.typeMismatch) {
-          setFieldError(emailInput, emailError, 'Enter a valid email address (for example, you@example.com).');
-          return false;
-        }
-        setFieldError(emailInput, emailError, '');
+        setFieldError(usernameInput, usernameError, '');
         return true;
       }
 
@@ -559,8 +643,8 @@
         return true;
       }
 
-      emailInput.addEventListener('input', () => {
-        if (emailInput.getAttribute('aria-invalid') === 'true') validateEmail();
+      usernameInput.addEventListener('input', () => {
+        if (usernameInput.getAttribute('aria-invalid') === 'true') validateUsername();
         if (!formStatus.hidden) setStatus('');
       });
 
@@ -569,14 +653,14 @@
         if (!formStatus.hidden) setStatus('');
       });
 
-      form.addEventListener('submit', (event) => {
+      form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        const emailOk = validateEmail();
+        const usernameOk = validateUsername();
         const passwordOk = validatePassword();
 
-        if (!emailOk) {
+        if (!usernameOk) {
           setStatus('Check the highlighted field and try again.', 'error');
-          emailInput.focus();
+          usernameInput.focus();
           return;
         }
 
@@ -586,11 +670,69 @@
           return;
         }
 
-        setStatus(
-          'Authentication backend is not connected yet. Your credentials were not sent or saved. Connect an auth provider to complete sign-in.',
-          'info'
-        );
+        signInBtn.disabled = true;
+        signInBtn.textContent = 'Signing in...';
+        setStatus('');
+
+        try {
+          const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              username: usernameInput.value.trim(),
+              password: passwordInput.value
+            })
+          });
+
+          const contentType = response.headers.get('content-type') || '';
+          if (!contentType.includes('application/json')) {
+            setStatus(
+              'Sign-in API is unavailable on this host. Use https://lumina-vista-sigma.vercel.app/login.',
+              'error'
+            );
+            return;
+          }
+
+          const data = await response.json();
+          if (response.ok && data.authenticated) {
+            setStatus('');
+            showSignedIn(data.username || usernameInput.value.trim());
+            return;
+          }
+
+          setStatus(data.error || 'Invalid username or password.', 'error');
+          passwordInput.value = '';
+          passwordInput.focus();
+        } catch {
+          setStatus(
+            'Unable to reach the sign-in service. Check your connection and try again.',
+            'error'
+          );
+        } finally {
+          signInBtn.disabled = false;
+          signInBtn.textContent = 'Sign In';
+        }
       });
+
+      signOutBtn.addEventListener('click', async () => {
+        try {
+          await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
+        } finally {
+          showSignedOut();
+        }
+      });
+
+      fetch('/api/session', { credentials: 'same-origin' })
+        .then(async (res) => {
+          const contentType = res.headers.get('content-type') || '';
+          if (!res.ok || !contentType.includes('application/json')) return;
+          const data = await res.json();
+          if (data.authenticated && data.username) {
+            showSignedIn(data.username);
+          }
+        })
+        .catch(() => {});
     })();
   </script>
 </body>

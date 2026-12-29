@@ -19,6 +19,6 @@
     }
   ],
   "rewrites": [
-    { "source": "/((?!login|dashboard|index\\.html).+)", "destination": "/" }
+    { "source": "/((?!api/|login|dashboard|index\\.html).+)", "destination": "/" }
   ]
 }
