@@ -616,7 +616,7 @@
     <!-- Section 1: Hero -->
     <section id="hero">
       <div class="hero-title-wrap">
-        <h1 class="hero-title" id="heroTitle">GODx</h1>
+        <h1 class="hero-title" id="heroTitle"><span id="heroTriggerG">G</span>ODx</h1>
         <div class="hero-sub">// MONOCHROME SINGULARITY</div>
       </div>
       <div class="scroll-hint">
@@ -1082,15 +1082,17 @@
     animate();
 
     // -------------------------------------------------------------------------
-    // Secret 5-Click Login Portal Trigger on "GODx"
+    // Secret 5-Click Login Portal Trigger on the letter "G" only
     // -------------------------------------------------------------------------
-    if (heroTitle) {
+    const heroTriggerG = document.getElementById('heroTriggerG');
+    if (heroTriggerG && heroTitle) {
       const REQUIRED_TAPS = 5;
       const TAP_WINDOW_MS = 2500;
       let tapCount = 0;
       let lastTapTime = 0;
 
-      heroTitle.addEventListener('click', () => {
+      heroTriggerG.addEventListener('click', (event) => {
+        event.stopPropagation();
         const now = Date.now();
         if (now - lastTapTime > TAP_WINDOW_MS) {
           tapCount = 0;

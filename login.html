@@ -1211,7 +1211,12 @@
           const data = await response.json();
           if (response.ok && data.authenticated && data.session) {
             setBanner(formStatus, '');
-            showSignedIn(data.session);
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('stay') === '1') {
+              showSignedIn(data.session);
+            } else {
+              window.location.replace('/dashboard');
+            }
             return;
           }
 
