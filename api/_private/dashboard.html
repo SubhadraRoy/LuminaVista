@@ -1069,14 +1069,14 @@
         This Vercel Hobby project has Upstash Redis connected (metadata only) and no cloud object bucket yet. The backend endpoint (<code>/api/workspace/files</code>) already supports direct presigned AWS SigV4 uploads for <strong>30 GB, 100 GB, or more</strong> with zero 4.5 MB limit.
       </p>
       <p style="font-size:0.86rem;color:var(--text-secondary);">
-        Create a bucket on <strong>Cloudflare R2</strong> (10 GB free, ~$0.30/mo for 30 GB), <strong>Backblaze B2</strong> (10 GB free, ~$0.12/mo for 30 GB), or <strong>AWS S3</strong>, configure bucket CORS for <code>PUT</code>/<code>GET</code> from your domain, then add these Vercel Secret environment variables and redeploy:
+        Recommended free option: create a private bucket on <strong>Backblaze B2</strong> (<strong>10 GB forever free, no credit card</strong>). Also compatible with <strong>Cloudflare R2</strong> (10 GB free) and <strong>Oracle Cloud</strong> (20 GB free). Configure bucket CORS for <code>PUT</code> and <code>GET</code> from your domain, add these Vercel Secret environment variables, and redeploy:
       </p>
-      <pre class="env-code">STORAGE_S3_ENDPOINT=https://&lt;account&gt;.r2.cloudflarestorage.com
-STORAGE_S3_BUCKET=luminavista-vault
-STORAGE_S3_REGION=auto
+      <pre class="env-code">STORAGE_S3_ENDPOINT=https://s3.&lt;region&gt;.backblazeb2.com
+STORAGE_S3_BUCKET=&lt;your-bucket-name&gt;
+STORAGE_S3_REGION=&lt;region&gt;
 STORAGE_S3_ACCESS_KEY_ID=&lt;your-key-id&gt;
-STORAGE_S3_SECRET_ACCESS_KEY=&lt;your-secret&gt;
-STORAGE_QUOTA_GB=30</pre>
+STORAGE_S3_SECRET_ACCESS_KEY=&lt;your-application-key&gt;
+STORAGE_QUOTA_GB=10</pre>
       <p style="font-size:0.82rem;color:var(--text-muted);">
         Until then, the File Vault runs on real browser IndexedDB storage on this device (quota shown live from <code>navigator.storage.estimate()</code>).
       </p>
@@ -2043,7 +2043,7 @@ STORAGE_QUOTA_GB=30</pre>
             vaultQuotaBytes = data.quotaBytes;
             vaultUsedBytes = data.usedBytes;
             vaultFiles = (data.files || []).map((f) => ({ ...f, storage: 's3' }));
-            byId('vaultModeLabel').textContent = 'Cloud S3 / R2 Bucket Connected';
+            byId('vaultModeLabel').textContent = 'Cloud B2 / S3 Bucket Connected';
             byId('vaultModeBadge').className = 'badge badge-ok';
             byId('vaultModeBadge').textContent = 'Cloud Sync';
             byId('persistStorageBtn').hidden = true;
@@ -2139,8 +2139,17 @@ STORAGE_QUOTA_GB=30</pre>
               });
               const pData = await pRes.json().catch(() => ({}));
               if (!pRes.ok) throw new Error(pData.error || 'Presign failed');
-              const putRes = await fetch(pData.uploadUrl, { method: 'PUT', body: file, headers: { 'Content-Type': file.type || 'application/octet-stream' } });
-              if (!putRes.ok) throw new Error(`Bucket upload failed (${putRes.status})`);
+              let putRes;
+              try {
+                putRes = await fetch(pData.uploadUrl, { method: 'PUT', body: file, headers: { 'Content-Type': file.type || 'application/octet-stream' } });
+              } catch (netErr) {
+                await apiRequest(`/api/workspace/files?id=${encodeURIComponent(pData.file.id)}`, { method: 'DELETE' }).catch(() => {});
+                throw netErr;
+              }
+              if (!putRes.ok) {
+                await apiRequest(`/api/workspace/files?id=${encodeURIComponent(pData.file.id)}`, { method: 'DELETE' }).catch(() => {});
+                throw new Error(`Bucket upload failed (${putRes.status})`);
+              }
               await apiRequest('/api/workspace/files', { method: 'POST', body: { action: 'confirm', id: pData.file.id } });
             } else {
               await idbPut({

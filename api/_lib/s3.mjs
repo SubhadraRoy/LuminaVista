@@ -25,8 +25,8 @@ export function getS3Config() {
   const bucket = process.env.STORAGE_S3_BUCKET?.trim();
   const accessKeyId = process.env.STORAGE_S3_ACCESS_KEY_ID?.trim();
   const secretAccessKey = process.env.STORAGE_S3_SECRET_ACCESS_KEY?.trim();
-  const region = process.env.STORAGE_S3_REGION?.trim() || 'auto';
-  const quotaGb = Math.max(1, Number(process.env.STORAGE_QUOTA_GB || 30));
+  const rawRegion = process.env.STORAGE_S3_REGION?.trim();
+  const quotaGb = Math.max(1, Number(process.env.STORAGE_QUOTA_GB || 10));
 
   if (!endpointRaw || !bucket || !accessKeyId || !secretAccessKey) {
     return null;
@@ -39,6 +39,9 @@ export function getS3Config() {
   } catch {
     return null;
   }
+
+  const b2Match = endpointUrl.host.match(/^s3\.([a-z0-9-]+)\.backblazeb2\.com$/i);
+  const region = rawRegion || (b2Match ? b2Match[1].toLowerCase() : 'auto');
 
   return {
     endpoint: endpointUrl,
