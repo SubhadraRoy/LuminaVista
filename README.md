@@ -1,6 +1,8 @@
 ﻿# GODx
 
-> Sovereign Monochrome Architecture
+> Sovereign Monochrome Architecture — **Private Website**
+
+> **Notice:** This is a private website. Unauthorized access, redistribution, or public use is not permitted.
 
 A hyper-performance, WebGL-powered 3D particle and geometric singularity experience engineered with Three.js.
 
