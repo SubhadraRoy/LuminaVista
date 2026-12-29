@@ -306,16 +306,9 @@
       filter: drop-shadow(0 0 45px rgba(255, 255, 255, 0.35));
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-title.is-tapped {
-        animation: hero-tap-pulse 0.22s ease-out;
-      }
-    }
-
-    @keyframes hero-tap-pulse {
-      0% { opacity: 1; }
-      50% { opacity: 0.72; }
-      100% { opacity: 1; }
+    #heroTriggerG {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
     .hero-sub {
@@ -1100,18 +1093,10 @@
         lastTapTime = now;
         tapCount += 1;
 
-        heroTitle.classList.remove('is-tapped');
-        void heroTitle.offsetWidth;
-        heroTitle.classList.add('is-tapped');
-
         if (tapCount >= REQUIRED_TAPS) {
           tapCount = 0;
           window.location.href = 'login.html';
         }
-      });
-
-      heroTitle.addEventListener('animationend', () => {
-        heroTitle.classList.remove('is-tapped');
       });
 
       window.addEventListener('pageshow', () => {
