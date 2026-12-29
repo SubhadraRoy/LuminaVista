@@ -24,6 +24,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/api/workspace/:resource", "destination": "/api/workspace?resource=:resource" },
     { "source": "/dashboard", "destination": "/api/dashboard" },
     { "source": "/dashboard.html", "destination": "/api/dashboard" },
     { "source": "/((?!api/|login|index\\.html).+)", "destination": "/" }

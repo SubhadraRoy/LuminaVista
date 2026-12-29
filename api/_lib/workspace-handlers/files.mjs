@@ -1,5 +1,5 @@
-import { jsonResponse } from '../_lib/security.mjs';
-import { deleteS3Object, getS3Config, presignS3Url, sanitizeFilename } from '../_lib/s3.mjs';
+import { jsonResponse } from '../security.mjs';
+import { deleteS3Object, getS3Config, presignS3Url, sanitizeFilename } from '../s3.mjs';
 import {
   WS_LIMITS,
   deleteCollectionItem,
@@ -12,7 +12,7 @@ import {
   readDeleteId,
   requireAuthenticatedMutation,
   requireAuthenticatedRead
-} from '../_lib/workspace.mjs';
+} from '../workspace.mjs';
 
 export async function GET(request) {
   try {

@@ -1,4 +1,4 @@
-import { jsonResponse } from '../_lib/security.mjs';
+import { jsonResponse } from '../security.mjs';
 import {
   WS_LIMITS,
   deleteCollectionItem,
@@ -11,7 +11,7 @@ import {
   readDeleteId,
   requireAuthenticatedMutation,
   requireAuthenticatedRead
-} from '../_lib/workspace.mjs';
+} from '../workspace.mjs';
 
 const VALID_STATUS = new Set(['todo', 'doing', 'done']);
 const VALID_PRIORITY = new Set(['low', 'medium', 'high']);
