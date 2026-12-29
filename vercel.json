@@ -1,6 +1,11 @@
 {
   "outputDirectory": ".",
   "cleanUrls": true,
+  "functions": {
+    "api/dashboard.mjs": {
+      "includeFiles": "api/_private/dashboard.html"
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",
@@ -19,6 +24,8 @@
     }
   ],
   "rewrites": [
-    { "source": "/((?!api/|login|dashboard|index\\.html).+)", "destination": "/" }
+    { "source": "/dashboard", "destination": "/api/dashboard" },
+    { "source": "/dashboard.html", "destination": "/api/dashboard" },
+    { "source": "/((?!api/|login|index\\.html).+)", "destination": "/" }
   ]
 }
