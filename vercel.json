@@ -19,8 +19,6 @@
     }
   ],
   "rewrites": [
-    { "source": "/science-exhibition", "destination": "/exhibition" },
-    { "source": "/scripts", "destination": "/exhibition" },
-    { "source": "/((?!exhibition|science-exhibition|scripts|login|dashboard|index\\.html).+)", "destination": "/" }
+    { "source": "/((?!login|dashboard|index\\.html).+)", "destination": "/" }
   ]
 }

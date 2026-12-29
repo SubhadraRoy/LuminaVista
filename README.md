@@ -13,7 +13,6 @@ A hyper-performance, WebGL-powered 3D particle and geometric singularity experie
 - **Repository:** https://github.com/SubhadraRoy/LuminaVista
 - **Vercel (Production):** https://lumina-vista-sigma.vercel.app
 - **GitHub Pages:** https://subhadraroy.github.io/LuminaVista/
-- **Science Exhibition:** https://lumina-vista-sigma.vercel.app/exhibition
 
 ---
 *Autonomous Architecture © 2026 GODx*
